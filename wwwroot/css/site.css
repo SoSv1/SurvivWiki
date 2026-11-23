@@ -3573,3 +3573,95 @@ body .wiki-nav .wiki-nav-go {
   font-size: 1.45rem;
   line-height: 1;
 }
+
+body .wiki-nav .account-nav-button {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.account-page {
+  width: min(100%, 34rem);
+  margin: clamp(1rem, 5vw, 3rem) auto;
+  padding: clamp(1.25rem, 5vw, 2.5rem);
+  border: 1px solid var(--wiki-line);
+  background: rgb(246 239 217 / 92%);
+  box-shadow: 0 7px 0 rgb(53 48 36 / 12%);
+}
+
+.account-eyebrow {
+  margin-bottom: 0.45rem;
+  color: var(--wiki-ember);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+}
+
+.account-page h1 {
+  margin-bottom: 0.55rem;
+  font-size: clamp(1.8rem, 5vw, 2.4rem);
+}
+
+.account-lead {
+  margin-bottom: 1.6rem;
+  color: #635e50;
+}
+
+.account-field {
+  margin-bottom: 1rem;
+}
+
+.account-field label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-weight: 700;
+}
+
+.account-field .form-control {
+  min-height: 2.8rem;
+}
+
+.account-error,
+.account-validation {
+  color: #8d352b;
+  font-size: 0.9rem;
+}
+
+.account-validation:not(:empty) {
+  margin-bottom: 1rem;
+  padding: 0.65rem 0.8rem;
+  border-left: 3px solid #9c4635;
+  background: #f2dfd3;
+}
+
+.account-validation ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.account-remember {
+  margin: 0.25rem 0 1.1rem;
+}
+
+.account-submit {
+  min-height: 2.8rem;
+  padding: 0.55rem 1.3rem;
+}
+
+.account-switch {
+  margin: 1.2rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--wiki-line);
+}
+
+@media (max-width: 991.98px) {
+  .wiki-nav .navbar-nav {
+    flex-wrap: wrap;
+  }
+
+  body .wiki-nav .account-nav-button {
+    padding-left: 0.7rem !important;
+  }
+}

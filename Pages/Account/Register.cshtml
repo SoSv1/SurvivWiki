@@ -1,0 +1,39 @@
+@page
+@model SurviveWiki.Pages.Account.RegisterModel
+@{
+    ViewData["Title"] = "Create an account";
+}
+
+<section class="account-page" aria-labelledby="register-heading">
+    <p class="account-eyebrow">JOIN THE FIELD GUIDE</p>
+    <h1 id="register-heading">Create an account</h1>
+    <p class="account-lead">An account lets you contribute item pages and help keep the wiki up to date.</p>
+
+    <form method="post" class="account-form">
+        <input type="hidden" asp-for="ReturnUrl" />
+        <div asp-validation-summary="ModelOnly" class="account-validation" role="alert"></div>
+
+        <div class="account-field">
+            <label asp-for="Input.Email">Email</label>
+            <input asp-for="Input.Email" class="form-control" autocomplete="email" />
+            <span asp-validation-for="Input.Email" class="account-error"></span>
+        </div>
+        <div class="account-field">
+            <label asp-for="Input.Password">Password</label>
+            <input asp-for="Input.Password" class="form-control" autocomplete="new-password" />
+            <span asp-validation-for="Input.Password" class="account-error"></span>
+        </div>
+        <div class="account-field">
+            <label asp-for="Input.ConfirmPassword">Confirm password</label>
+            <input asp-for="Input.ConfirmPassword" class="form-control" autocomplete="new-password" />
+            <span asp-validation-for="Input.ConfirmPassword" class="account-error"></span>
+        </div>
+        <button type="submit" class="contribute-primary account-submit">Create account</button>
+    </form>
+
+    <p class="account-switch">Already have an account? <a asp-page="/Account/Login" asp-route-returnUrl="@Model.ReturnUrl">Log in</a></p>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
@@ -12,6 +13,7 @@ namespace SurviveWiki.Pages;
 /// The flow is fill in -> preview -> submit. A submitted page is saved as
 /// Pending and stays hidden from players until a moderator approves it (task A1).
 /// </summary>
+[Authorize]
 public class ContributeModel : PageModel
 {
     public const int MaxIngredients = 8;

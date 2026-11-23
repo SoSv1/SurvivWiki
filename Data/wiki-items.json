@@ -620,7 +620,7 @@
     },
     {
       "name": "Ball Pein Hammer",
-      "category": "Treasure Hunting",
+      "category": "Tools",
       "description": "For when you wanna wreck things gently.",
       "beginnerTip": "Can chisel ancient statues for gold and relics.",
       "craftingStation": "Science Machine",
@@ -2547,7 +2547,7 @@
     },
     {
       "name": "Bunny Puff",
-      "category": "Meats",
+      "category": "Food",
       "description": "A Bunny Puff can be obtained by killing a Bunnyman or by deconstructing a Rabbit Hutch underground with a Hammer or Deconstruction Staff. Bunny Puffs are not dropped by Rabbits.",
       "beginnerTip": "",
       "craftingStation": "Not specified",
@@ -2556,7 +2556,7 @@
     },
     {
       "name": "Bunny Puff/DST",
-      "category": "Meats",
+      "category": "Food",
       "description": "A Bunny Puff can be obtained by killing a Bunnyman or by deconstructing a Rabbit Hutch underground with a Hammer or Deconstruction Staff. Bunny Puffs are not dropped by Rabbits.",
       "beginnerTip": "",
       "craftingStation": "Not specified",
@@ -3673,7 +3673,7 @@
     },
     {
       "name": "Compass",
-      "category": "survival",
+      "category": "Tools",
       "description": "Points the way north.",
       "beginnerTip": "Shows the direction the map is rotated. Shows the location of other players carrying a compass.",
       "craftingStation": "Not specified",
@@ -4608,7 +4608,7 @@
     },
     {
       "name": "Disarming Tools",
-      "category": "Treasure Hunting",
+      "category": "Tools",
       "description": "It's disarming.",
       "beginnerTip": "Disarms traps.",
       "craftingStation": "None",
@@ -5645,7 +5645,7 @@
     },
     {
       "name": "Fire Staff",
-      "category": "Magic",
+      "category": "Tools",
       "description": "Harness the power of combustion!",
       "beginnerTip": "Ignites mobs and flammable objects.",
       "craftingStation": "Not specified",
@@ -5779,7 +5779,7 @@
     },
     {
       "name": "Fishes",
-      "category": "Meats",
+      "category": "Food",
       "description": "There are 2 basic Fish Food Items in Don't Starve; Fish and Eel (There are 16 additional types in the Shipwrecked DLC and 13 additional types in Don't Starve Together). Fish can be obtained by Fishing in Ponds on either the Surface World or the Caves, and as a drop from Merms / Merm Heads. Eels, however, can only be fished from Ponds found in the Ruins. Both types of Fish are a subtype of Meat, and as such, can be used as Meat fillers in the Crock Pot and be eaten by Wigfrid. In Don't Starve Together Ocean Fishes can be fished from the Ocean with the Sea Fishing Rod.",
       "beginnerTip": "",
       "craftingStation": "Not specified",
@@ -6058,7 +6058,7 @@
     },
     {
       "name": "Football Helmet",
-      "category": "Fight",
+      "category": "Dress",
       "description": "Protect your braincase.|protection=80%",
       "beginnerTip": "",
       "craftingStation": "Alchemy Engine",
@@ -6658,7 +6658,7 @@
     },
     {
       "name": "Gold Pan",
-      "category": "Treasure Hunting",
+      "category": "Tools",
       "description": "Pans gold actually.",
       "beginnerTip": "Collects Gold Dust from Sparkling Pools.",
       "craftingStation": "Science Machine",
@@ -7067,7 +7067,7 @@
     },
     {
       "name": "Halberd",
-      "category": "Fight",
+      "category": "Tools",
       "description": "Pointy and hurty.",
       "beginnerTip": "",
       "craftingStation": "Alchemy Engine",
@@ -8699,7 +8699,7 @@
     },
     {
       "name": "Log Suit",
-      "category": "Fight",
+      "category": "Dress",
       "description": "Protects you from some damage.|protection=80%",
       "beginnerTip": "",
       "craftingStation": "Science Machine",
@@ -9152,7 +9152,7 @@
     },
     {
       "name": "Magnifying Glass",
-      "category": "Treasure Hunting",
+      "category": "Tools",
       "description": "See things from a different perspective.",
       "beginnerTip": "Investigates Peculiar Objects. Can light things on fire.",
       "craftingStation": "Alchemy Engine",
@@ -10473,7 +10473,7 @@
     },
     {
       "name": "Night Armor",
-      "category": "Magic",
+      "category": "Dress",
       "description": "Protects your body, but not your mind.",
       "beginnerTip": "Decreases sanity by 10% of total damage taken.",
       "craftingStation": "Not specified",
@@ -10585,7 +10585,7 @@
     },
     {
       "name": "Nightmare Fuel",
-      "category": "Refine",
+      "category": "Fuel",
       "description": "Evil residue used by the foolish and crazy.",
       "beginnerTip": "Used for dark and ancient magic.",
       "craftingStation": "Not specified",
@@ -11437,7 +11437,7 @@
     },
     {
       "name": "Pig Skin",
-      "category": "Meats",
+      "category": "Food",
       "description": "A Pig Skin can be obtained by killing a Pig, Werepig, or Guardian Pig, or by deconstructing a Pig House with a Hammer or Deconstruction Staff or Pig Head with a Hammer.",
       "beginnerTip": "",
       "craftingStation": "Not specified",
@@ -11446,7 +11446,7 @@
     },
     {
       "name": "Pig Skin/DST",
-      "category": "Meats",
+      "category": "Food",
       "description": "A Pig Skin can be obtained by killing a Pig, Werepig, or Guardian Pig, or by deconstructing a Pig House with a Hammer or Deconstruction Staff or Pig Head with a Hammer.",
       "beginnerTip": "",
       "craftingStation": "Not specified",
@@ -11978,7 +11978,7 @@
     },
     {
       "name": "Pretty Parasol",
-      "category": "Survival",
+      "category": "Tools",
       "description": "Posh and portable protection.",
       "beginnerTip": "Protects against rain.",
       "craftingStation": "None",
@@ -14430,7 +14430,7 @@
     },
     {
       "name": "Slurper Pelt",
-      "category": "Meats",
+      "category": "Food",
       "description": "The Slurper Pelt is an item with a 50% chance to be dropped by Slurpers. It can be used to craft a Belt of Hunger. Like meat items, a Slurper Pelt can be used to befriend a Pig, or it can be exchanged with the Pig King for a Gold Nugget. However, Bunnymen don't count it as meat, and won't mind if a player has one/picks one up.",
       "beginnerTip": "",
       "craftingStation": "Not specified",
@@ -14439,7 +14439,7 @@
     },
     {
       "name": "Slurper Pelt/DST",
-      "category": "Meats",
+      "category": "Food",
       "description": "The Slurper Pelt is an item with a 50% chance to be dropped by Slurpers. It can be used to craft a Belt of Hunger. Like meat items, a Slurper Pelt can be used to befriend a Pig, or it can be exchanged with the Pig King for a Gold Nugget. However, Bunnymen don't count it as meat, and won't mind if a player has one/picks one up.",
       "beginnerTip": "",
       "craftingStation": "Not specified",
@@ -14609,7 +14609,7 @@
     },
     {
       "name": "Spear",
-      "category": "Fight",
+      "category": "Tools",
       "description": "Use the pointy end.",
       "beginnerTip": "",
       "craftingStation": "Science Machine",
@@ -16643,7 +16643,7 @@
     },
     {
       "name": "Torch",
-      "category": "Light",
+      "category": "Tools",
       "description": "A portable light source.",
       "beginnerTip": "",
       "craftingStation": "None",
@@ -17092,7 +17092,7 @@
     },
     {
       "name": "Umbrella",
-      "category": "Survival",
+      "category": "Tools",
       "description": "Keep the sun and rain at bay!",
       "beginnerTip": "Protects from rain.",
       "craftingStation": "Science Machine",
