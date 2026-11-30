@@ -48,10 +48,13 @@
                                     <a class="nav-link text-dark @(currentPage == "/Contribute" ? "is-active" : "")" asp-area=""
                                        asp-page="/Contribute">Add a page</a>
                                 </li>
-                                <li class="nav-item">
-                                    <a class="nav-link text-dark @(currentPage == "/Review" ? "is-active" : "")" asp-area=""
-                                       asp-page="/Review">Review queue</a>
-                                </li>
+                                @if (User.IsInRole(SurviveWiki.Data.ModeratorRoles.Moderator))
+                                {
+                                    <li class="nav-item">
+                                        <a class="nav-link text-dark @(currentPage == "/Review" ? "is-active" : "")" asp-area=""
+                                           asp-page="/Review">Review queue</a>
+                                    </li>
+                                }
                                 <li class="nav-item account-nav-label">
                                     <span class="nav-link">@User.Identity.Name</span>
                                 </li>

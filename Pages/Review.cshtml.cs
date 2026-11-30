@@ -13,7 +13,7 @@ namespace SurviveWiki.Pages;
 /// A decision can be moved back to Pending, so a wrong click is never final.
 /// Only contributed pages can be reviewed; pages imported from the source wiki are left alone.
 /// </summary>
-[Authorize]
+[Authorize(Roles = ModeratorRoles.Moderator)]
 public class ReviewModel : PageModel
 {
     private readonly SurviveWikiContext _context;

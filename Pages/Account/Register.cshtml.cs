@@ -2,6 +2,7 @@ using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using SurviveWiki.Data;
 
 namespace SurviveWiki.Pages.Account;
 
@@ -9,13 +10,16 @@ public class RegisterModel : PageModel
 {
     private readonly UserManager<IdentityUser> _userManager;
     private readonly SignInManager<IdentityUser> _signInManager;
+    private readonly IConfiguration _configuration;
 
     public RegisterModel(
         UserManager<IdentityUser> userManager,
-        SignInManager<IdentityUser> signInManager)
+        SignInManager<IdentityUser> signInManager,
+        IConfiguration configuration)
     {
         _userManager = userManager;
         _signInManager = signInManager;
+        _configuration = configuration;
     }
 
     [BindProperty]
@@ -56,6 +60,14 @@ public class RegisterModel : PageModel
             }
 
             return Page();
+        }
+
+        // A listed moderator who registers after startup gets the role now, before the sign-in cookie is issued.
+        if (ModeratorRoles.IsConfiguredModerator(_configuration, user.Email))
+        {
+            ModeratorRoles.EnsureSucceeded(
+                await _userManager.AddToRoleAsync(user, ModeratorRoles.Moderator),
+                $"make {user.Email} a moderator");
         }
 
         await _signInManager.SignInAsync(user, isPersistent: false);

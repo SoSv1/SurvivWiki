@@ -1,0 +1,18 @@
+@page
+@model SurviveWiki.Pages.Account.AccessDeniedModel
+@{
+    ViewData["Title"] = "Moderators only";
+}
+
+<section class="account-page" aria-labelledby="denied-heading">
+    <p class="account-eyebrow">MODERATORS ONLY</p>
+    <h1 id="denied-heading">This page is for moderators</h1>
+    <p class="account-lead">
+        You are signed in as @User.Identity?.Name, but this account cannot review pages.
+        Pages you add are still sent to the moderators for review.
+    </p>
+    <p class="account-switch">
+        <a asp-page="/Contribute">Add a page</a> ·
+        <a asp-page="/Index">Back to home</a>
+    </p>
+</section>
