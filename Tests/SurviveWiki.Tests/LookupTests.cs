@@ -57,6 +57,18 @@ public class LookupTests
         Assert.Equal(ranks.OrderBy(rank => rank), ranks);
     }
 
+    [Theory]
+    [InlineData("night", new string[0])]
+    [InlineData("knight", new[] { "Clockwork Knight" })]
+    [InlineData("red hound", new[] { "Red Hound" })]
+    [InlineData("spid", new[] { "Spider", "Spider Warrior" })]
+    public void Creature_search_matches_the_start_of_a_word_in_the_name(string query, string[] expected)
+    {
+        var guide = new CreatureGuide(Environment, NullLogger<CreatureGuide>.Instance);
+
+        Assert.Equal(expected.Order(), guide.Search(query).Select(creature => creature.Name).Order());
+    }
+
     [Fact]
     public void Every_creature_has_advice_and_a_known_danger_level()
     {

@@ -92,13 +92,22 @@ public partial class CreatureGuide
         return rank < 0 ? DangerOrder.Length : rank;
     }
 
-    /// <summary>Creatures whose name contains the words searched for, for the site search.</summary>
+    /// <summary>
+    /// Creatures with a word in their name that starts with the search, for the site search.
+    /// Matching word starts, not any part of the name, keeps "night" from finding Clockwork Knight.
+    /// </summary>
     public IReadOnlyList<Creature> Search(string? query)
     {
         var term = query?.Trim();
         if (string.IsNullOrEmpty(term) || term.Length < 3) return [];
-        return All.Where(c => c.Name.Contains(term, StringComparison.OrdinalIgnoreCase)).ToList();
+        return All.Where(c => NameWordStarts(c.Name).Any(start => start.StartsWith(term, StringComparison.OrdinalIgnoreCase))).ToList();
     }
+
+    /// <summary>The name from each of its words onward: "Red Hound" gives "Red Hound" and "Hound".</summary>
+    private static IEnumerable<string> NameWordStarts(string name) =>
+        name.Select((ch, index) => (ch, index))
+            .Where(pair => pair.index == 0 || name[pair.index - 1] is ' ' or '-')
+            .Select(pair => name[pair.index..]);
 
     public static string DangerLabel(string danger) => danger switch
     {
