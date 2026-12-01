@@ -15,7 +15,7 @@ builder.Services.AddIdentity<IdentityUser, IdentityRole>(options =>
 builder.Services.ConfigureApplicationCookie(options =>
 {
     options.LoginPath = "/Account/Login";
-    options.AccessDeniedPath = "/Account/Login";
+    options.AccessDeniedPath = "/Account/AccessDenied";
 });
 builder.Services.AddSingleton<SurviveWiki.Services.ItemImages>();
 builder.Services.AddSingleton<SurviveWiki.Services.SearchTopics>();
@@ -33,6 +33,13 @@ using (var scope = app.Services.CreateScope())
     
     // Call our static Initialize method
     DbInitializer.Initialize(context, app.Environment.ContentRootPath);
+
+    // Give the Moderator role to the accounts listed in configuration (see Data/ModeratorRoles.cs).
+    await ModeratorRoles.SyncAsync(
+        services.GetRequiredService<RoleManager<IdentityRole>>(),
+        services.GetRequiredService<UserManager<IdentityUser>>(),
+        app.Configuration,
+        services.GetRequiredService<ILoggerFactory>().CreateLogger(nameof(ModeratorRoles)));
 }
 // ... rest of the file
 // Configure the HTTP request pipeline.

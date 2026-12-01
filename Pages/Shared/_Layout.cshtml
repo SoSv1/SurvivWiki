@@ -11,82 +11,103 @@
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
 
+@inject SurviveWiki.Data.SurviveWikiContext Db
 @{
     // Used to highlight the page the player is on in the nav bar.
     var currentPage = ViewContext.RouteData.Values["page"] as string;
+    var signedIn = User.Identity?.IsAuthenticated == true;
+    var accountName = User.Identity?.Name ?? string.Empty;
+    var accountInitial = accountName.Length > 0 ? accountName[..1].ToUpperInvariant() : "?";
+    var isModerator = signedIn && User.IsInRole(SurviveWiki.Data.ModeratorRoles.Moderator);
+
+    // Moderators see how many contributed pages wait for review without opening the queue.
+    var pendingReviews = isModerator
+        ? Db.Items.Count(item => item.Status == SurviveWiki.Models.PageStatus.Pending
+                                 && (item.SourceUrl == null || item.SourceUrl == ""))
+        : 0;
 }
 
 <body>
     <header>
-        <nav
-            class="wiki-nav navbar navbar-expand-lg navbar-toggleable-lg navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container">
+        @* Read left to right: whose site it is, the thing most people come to do (search),
+           the player tools, then the contributor and account area at the far right. *@
+        <nav class="wiki-nav navbar navbar-expand-xl navbar-toggleable-xl navbar-light bg-white border-bottom box-shadow mb-3">
+            <div class="container-fluid wiki-nav-inner">
                 <a class="navbar-brand" asp-area="" asp-page="/Index">SurviveWiki</a>
+
+                @* The search stays visible at every width; on a phone it gets its own row. *@
+                <!-- The name="query" attribute must match the BindProperty in Search.cshtml.cs -->
+                <form class="wiki-nav-search" method="get" asp-page="/Search" role="search">
+                    <input class="form-control" type="search" name="query"
+                           placeholder="Search items or problems: axe, night…" aria-label="Search the wiki">
+                    <button class="btn btn-outline-primary wiki-nav-go" type="submit"
+                            aria-label="Search" title="Search">&#x2315;</button>
+                </form>
+
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse"
                         aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
-                <div class="navbar-collapse collapse d-lg-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
+
+                <div class="navbar-collapse collapse wiki-nav-bar">
+                    <ul class="navbar-nav wiki-nav-links">
                         <li class="nav-item">
-                            <a class="nav-link text-dark @(currentPage == "/Index" ? "is-active" : "")" asp-area=""
-                               asp-page="/Index">Home</a>
+                            <a class="nav-link @(currentPage == "/ReverseLookup" ? "is-active" : "")"
+                               asp-area="" asp-page="/ReverseLookup">What can I craft?</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark @(currentPage == "/ReverseLookup" ? "is-active" : "")"
-                               asp-area="" asp-page="/ReverseLookup">Reverse
-                                Lookup</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link text-dark @(currentPage == "/Guide" ? "is-active" : "")" asp-area=""
-                                   asp-page="/Guide">First 5 Days</a>
-                            </li>
+                            <a class="nav-link @(currentPage == "/Guide" ? "is-active" : "")"
+                               asp-area="" asp-page="/Guide">First 5 days</a>
+                        </li>
+                    </ul>
 
-                            @if (User.Identity?.IsAuthenticated == true)
+                    <ul class="navbar-nav wiki-nav-account">
+                        @if (signedIn)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link @(currentPage == "/Contribute" ? "is-active" : "")"
+                                   asp-area="" asp-page="/Contribute"><span class="wiki-nav-plus" aria-hidden="true">+</span> Add a page</a>
+                            </li>
+                            @if (isModerator)
                             {
                                 <li class="nav-item">
-                                    <a class="nav-link text-dark @(currentPage == "/Contribute" ? "is-active" : "")" asp-area=""
-                                       asp-page="/Contribute">Add a page</a>
-                                </li>
-                                <li class="nav-item">
-                                    <a class="nav-link text-dark @(currentPage == "/Review" ? "is-active" : "")" asp-area=""
-                                       asp-page="/Review">Review queue</a>
-                                </li>
-                                <li class="nav-item account-nav-label">
-                                    <span class="nav-link">@User.Identity.Name</span>
-                                </li>
-                                <li class="nav-item">
-                                    <form method="post" asp-page="/Account/Logout">
-                                        <button type="submit" class="nav-link account-nav-button">Log out</button>
-                                    </form>
+                                    <a class="nav-link @(currentPage == "/Review" ? "is-active" : "")" asp-area="" asp-page="/Review">
+                                        Review
+                                        @if (pendingReviews > 0)
+                                        {
+                                            <span class="wiki-nav-count">@pendingReviews<span class="visually-hidden"> @(pendingReviews == 1 ? "page" : "pages") waiting</span></span>
+                                        }
+                                    </a>
                                 </li>
                             }
-                            else
-                            {
-                                <li class="nav-item">
-                                    <a class="nav-link @(currentPage == "/Account/Login" ? "is-active" : "")"
-                                       asp-page="/Account/Login">Log in</a>
-                                </li>
-                                <li class="nav-item">
-                                    <a class="nav-link @(currentPage == "/Account/Register" ? "is-active" : "")"
-                                       asp-page="/Account/Register">Register</a>
-                                </li>
-                            }
-                        </ul>
-                        <!-- You can add more nav links here later -->
-                        
-                        <!-- NEW: Search Bar Form -->
-                        <form class="d-flex" method="get" asp-page="/Search">
-                            <!-- The name="query" attribute must match the BindProperty in Search.cshtml.cs -->
-                            <input class="form-control me-2" type="search" name="query" placeholder="Search the whole wiki…"
-                                   aria-label="Search the whole wiki">
-                            <button class="btn btn-outline-primary wiki-nav-go" type="submit"
-                                    aria-label="Search the whole wiki" title="Search the whole wiki">&#x2315;</button>
-                        </form>
-            
-                    </div>
+                            <li class="nav-item dropdown">
+                                <button class="wiki-nav-avatar dropdown-toggle" type="button" data-bs-toggle="dropdown"
+                                        aria-expanded="false" aria-label="Account menu for @accountName" title="@accountName">
+                                    @accountInitial
+                                    <span class="wiki-nav-avatar-name">@accountName</span>
+                                </button>
+                                <ul class="dropdown-menu dropdown-menu-end wiki-nav-menu">
+                                    <li><p class="dropdown-item-text wiki-nav-menu-who">Signed in as <strong>@accountName</strong></p></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li>
+                                        <form method="post" asp-page="/Account/Logout">
+                                            <button type="submit" class="dropdown-item">Log out</button>
+                                        </form>
+                                    </li>
+                                </ul>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link @(currentPage == "/Account/Login" ? "is-active" : "")"
+                                   asp-page="/Account/Login">Log in</a>
+                            </li>
+                        }
+                    </ul>
                 </div>
-            </nav>
+            </div>
+        </nav>
         </header>
         <div class="@(ViewData["Wide"] is true ? "container-fluid wiki-wide" : "container")">
             <main role="main" class="wiki-main pb-3">
