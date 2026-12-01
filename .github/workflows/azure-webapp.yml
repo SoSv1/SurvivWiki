@@ -13,6 +13,22 @@ jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
     steps:
+      # Configure these repository secrets with the Azure App Service name and
+      # the contents of its downloaded publish profile before running deployment.
+      - name: Validate Azure deployment settings
+        env:
+          AZURE_WEBAPP_NAME: ${{ secrets.AZURE_WEBAPP_NAME }}
+          AZURE_WEBAPP_PUBLISH_PROFILE: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE }}
+        run: |
+          missing=0
+          for name in AZURE_WEBAPP_NAME AZURE_WEBAPP_PUBLISH_PROFILE; do
+            if [ -z "${!name}" ]; then
+              echo "::error::Set the $name repository secret before deploying to Azure."
+              missing=1
+            fi
+          done
+          exit "$missing"
+
       - name: Checkout
         uses: actions/checkout@v4
 
