@@ -5,8 +5,10 @@ namespace SurviveWiki.Data;
 /// <summary>
 /// Who may review contributed pages (task A1).
 /// Moderators are the accounts whose email is listed under "Moderators" in configuration.
-/// Keep that list out of the public repository: set it with an environment variable
-/// (Moderators__0=alex@example.com) or with dotnet user-secrets.
+/// For local runs and demos, appsettings.Development.json lists the made-up address
+/// moderator@example.test, so any laptop that runs `dotnet run` has a moderator once that
+/// address registers. On a real server (Production) that file is not loaded: set the list
+/// there with an environment variable (Moderators__0=alex@example.com), never in the repository.
 /// The list is the single source of truth: an account removed from it loses the role
 /// on the next start.
 /// </summary>
