@@ -1,10 +1,12 @@
 using System.ComponentModel.DataAnnotations;
+using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 using SurviveWiki.Data;
 using SurviveWiki.Models;
+using SurviveWiki.Services;
 
 namespace SurviveWiki.Pages;
 
@@ -82,6 +84,9 @@ public class ContributeModel : PageModel
     /// <summary>An ingredient row after it has been matched to a real item.</summary>
     public record ResolvedIngredient(int ItemId, string Name, int Quantity);
 
+    /// <summary>Same limit as <see cref="InputModel.Name"/>.</summary>
+    private const int MaxPrefillLength = 60;
+
     [BindProperty]
     public InputModel Input { get; set; } = new();
 
@@ -99,8 +104,11 @@ public class ContributeModel : PageModel
     public string StationLabel(string value) =>
         Stations.FirstOrDefault(station => station.Value == value).Label ?? value;
 
-    public async Task OnGetAsync()
+    /// <param name="name">Optional name to start with, sent from a search or a missing page.</param>
+    public async Task OnGetAsync(string? name)
     {
+        var start = (name ?? string.Empty).Trim();
+        Input.Name = start.Length > MaxPrefillLength ? start[..MaxPrefillLength] : start;
         await LoadOptionsAsync();
         EnsureIngredientRows();
     }
@@ -162,6 +170,19 @@ public class ContributeModel : PageModel
             IngredientItemId = ingredient.ItemId,
             QuantityRequired = ingredient.Quantity,
         }));
+
+        // The submission is also the page's first version: it carries the author for the review
+        // queue and for "My submissions", and starts the page history once approved.
+        // Page and version are saved together, so there is never a page without its submission.
+        var revision = PageVersions.Snapshot(item, RevisionKind.NewPage);
+        revision.Item = item;
+        revision.RecipeJson = PageVersions.SerializeRecipe(
+            ingredients.Select(ingredient => new PageVersions.RecipeLine(ingredient.ItemId, ingredient.Name, ingredient.Quantity)));
+        revision.Reason = "New page";
+        revision.AuthorId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        revision.AuthorName = User.Identity?.Name ?? "Unknown";
+        revision.CreatedAt = DateTime.UtcNow;
+        _context.PageRevisions.Add(revision);
 
         try
         {

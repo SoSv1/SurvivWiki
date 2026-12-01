@@ -1,2 +1,7 @@
 bin/
 obj/
+
+# Local SQLite database: created and seeded on first run, never committed.
+survivewiki.db
+survivewiki.db-shm
+survivewiki.db-wal

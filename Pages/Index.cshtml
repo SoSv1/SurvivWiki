@@ -15,13 +15,22 @@
             </p>
 
             <form class="home-search" method="get" asp-page="/Search" role="search">
-                <label class="visually-hidden" for="field-guide-search">Search items</label>
+                <label class="visually-hidden" for="field-guide-search">Search items or problems</label>
                 <span class="search-icon" aria-hidden="true">⌕</span>
                 <input id="field-guide-search" type="search" name="query"
-                       placeholder="Search for an item..." autocomplete="off" />
+                       placeholder="Search items or problems: axe, night…" autocomplete="off" />
                 <button type="submit">Search <span aria-hidden="true">→</span></button>
             </form>
-            <p class="search-hint">Try a tool, material, or anything you want to craft.</p>
+            <div class="hero-try">
+                <span>Try</span>
+                <ul>
+                    <li><a asp-page="/Search" asp-route-query="night">night</a></li>
+                    <li><a asp-page="/Search" asp-route-query="hungry">hungry</a></li>
+                    <li><a asp-page="/Search" asp-route-query="cold">cold</a></li>
+                    <li><a asp-page="/Search" asp-route-query="spider">spider</a></li>
+                    <li><a asp-page="/Search" asp-route-query="axe">axe</a></li>
+                </ul>
+            </div>
         </div>
 
     </section>
@@ -32,7 +41,6 @@
                 <p class="eyebrow">PICK YOUR NEXT MOVE</p>
                 <h2 id="tools-heading">Make yourself at home out there.</h2>
             </div>
-            <span class="section-index">01 / 03</span>
         </div>
 
         <div class="tool-grid">
@@ -43,19 +51,40 @@
                 <p>Get the details on items, what they do, and how to make them.</p>
                 <span class="tool-link">Browse the field guide <span aria-hidden="true">↗</span></span>
             </a>
+            <a class="tool-card tool-card-danger" asp-page="/Creatures">
+                <span class="tool-icon" aria-hidden="true">⚔</span>
+                <span class="tool-number">02 — JUST GOT HIT?</span>
+                <h3>What attacked me?</h3>
+                <p>Pick what you saw and find out whether to fight or run.</p>
+                <span class="tool-link">Name the creature <span aria-hidden="true">↗</span></span>
+            </a>
             <a class="tool-card tool-card-craft" asp-page="/ReverseLookup">
                 <span class="tool-icon" aria-hidden="true">⚒</span>
-                <span class="tool-number">02 — USE WHAT YOU HAVE</span>
+                <span class="tool-number">03 — USE WHAT YOU HAVE</span>
                 <h3>Make a plan</h3>
                 <p>Pick the materials in your pack and see what you can craft.</p>
                 <span class="tool-link">Find a recipe <span aria-hidden="true">↗</span></span>
             </a>
             <a class="tool-card tool-card-tip" asp-page="/Guide">
                 <span class="tool-icon" aria-hidden="true">✳</span>
-                <span class="tool-number">03 — NEW TO THE WILD?</span>
+                <span class="tool-number">04 — NEW TO THE WILD?</span>
                 <h3>Your first 5 days</h3>
                 <p>A short checklist of what to do each day, so the first night is not your last.</p>
                 <span class="tool-link">Start the plan <span aria-hidden="true">↗</span></span>
+            </a>
+            <a class="tool-card tool-card-winter" asp-page="/Guide" asp-route-plan="first-winter">
+                <span class="tool-icon" aria-hidden="true">❄</span>
+                <span class="tool-number">05 — SURVIVED A WEEK?</span>
+                <h3>Your first winter</h3>
+                <p>Stock up from day 6 so the cold on day 21 does not catch you out.</p>
+                <span class="tool-link">Get ready for winter <span aria-hidden="true">↗</span></span>
+            </a>
+            <a class="tool-card tool-card-add" asp-page="/Contribute">
+                <span class="tool-icon" aria-hidden="true">✎</span>
+                <span class="tool-number">06 — SOMETHING MISSING?</span>
+                <h3>Add what you know</h3>
+                <p>Write a missing page or fix one. A moderator checks it before it goes live.</p>
+                <span class="tool-link">Add a page <span aria-hidden="true">↗</span></span>
             </a>
         </div>
     </section>

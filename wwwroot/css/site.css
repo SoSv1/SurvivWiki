@@ -2004,6 +2004,48 @@ a.tool-card:hover {
   font-size: 0.85rem;
 }
 
+/* Empty search: say what happened, then offer the common starting points. */
+.search-empty-notice {
+  margin-bottom: 1.5rem;
+}
+
+.search-start .search-list-heading:not(:first-child) {
+  margin-top: 1.5rem;
+}
+
+.search-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wiki-main .search-chips a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--wiki-line);
+  border-radius: 999px;
+  background: #fffdf6;
+  color: var(--wiki-ink);
+  text-decoration: none;
+}
+
+.wiki-main .search-chips a:hover,
+.wiki-main .search-chips a:focus-visible {
+  border-color: var(--wiki-ember);
+  color: var(--wiki-ember);
+}
+
+.search-start-more {
+  margin: 1.75rem 0 0;
+  color: #5c594f;
+}
+
 /* Long imported descriptions are cut to three lines so the list stays scannable. */
 .search-result-text {
   display: -webkit-box;
@@ -3815,5 +3857,596 @@ body .wiki-nav .wiki-nav-go {
 @media (min-width: 1200px) {
   .wiki-nav .wiki-nav-avatar-name {
     display: none;
+  }
+}
+
+/* ---------- Not found and error pages ---------- */
+
+.error-search {
+  display: flex;
+  gap: 0.5rem;
+  margin: 1.25rem 0 0;
+}
+
+.error-search .form-control {
+  min-height: 2.9rem;
+}
+
+.error-reference {
+  margin: 1rem 0 0;
+  color: #5c594f;
+  font-size: 0.85rem;
+}
+
+/* ---------- Editing, history, submissions and saved pages (Stage 3) ---------- */
+
+.item-head {
+  flex-wrap: wrap;
+}
+
+.item-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+
+.item-actions form {
+  margin: 0;
+}
+
+.wiki-main .item-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.75rem;
+  padding: 0 0.9rem;
+  border: 1px solid var(--wiki-line);
+  border-radius: 6px;
+  background: #fffdf6;
+  color: var(--wiki-ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.wiki-main .item-action:hover,
+.wiki-main .item-action:focus-visible {
+  border-color: var(--wiki-ember);
+  color: var(--wiki-ink);
+}
+
+.wiki-main .item-action.is-saved {
+  border-color: var(--wiki-gold);
+  background: #f6e7bf;
+}
+
+.item-notice,
+.item-pending {
+  margin-bottom: 1rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: 6px;
+}
+
+.item-notice {
+  background: var(--wiki-moss);
+  color: #fffdf6;
+}
+
+.item-pending {
+  border-left: 4px solid var(--wiki-gold);
+  background: #fffdf6;
+}
+
+.review-kind {
+  display: inline-block;
+  margin-right: 0.4rem;
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  background: var(--wiki-paper);
+  font-family: Arial, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  vertical-align: 0.2em;
+}
+
+.review-kind.is-edit {
+  background: #f6e7bf;
+}
+
+.review-kind.is-new,
+.review-kind.is-newpage {
+  background: #dfe8d2;
+}
+
+.review-kind.is-restore {
+  background: #f3d9d2;
+}
+
+.review-meta,
+.history-who {
+  margin: 0 0 0.6rem;
+  color: #5c594f;
+  font-size: 0.9rem;
+}
+
+.review-reason,
+.history-reason {
+  margin-bottom: 0.75rem;
+}
+
+.review-diff {
+  width: 100%;
+  margin-bottom: 0.75rem;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.review-diff th,
+.review-diff td {
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--wiki-line);
+  vertical-align: top;
+  text-align: left;
+}
+
+.review-diff thead th {
+  background: var(--wiki-paper);
+  font-family: Arial, sans-serif;
+  font-size: 0.8rem;
+}
+
+.review-diff tbody th {
+  width: 9rem;
+  font-weight: 600;
+}
+
+.review-diff-before {
+  background: #f8e3df;
+  text-decoration: line-through;
+  text-decoration-color: rgb(145 63 50 / 45%);
+}
+
+.review-diff-after {
+  background: #e3eed8;
+}
+
+.review-reject-box > summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.review-reject-box > summary::-webkit-details-marker {
+  display: none;
+}
+
+.review-reject-form {
+  display: grid;
+  gap: 0.4rem;
+  min-width: min(100%, 22rem);
+  margin-top: 0.6rem;
+}
+
+.review-reject-form label {
+  font-weight: 600;
+}
+
+.history-list,
+.submission-list,
+.saved-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.history-entry,
+.submission,
+.saved-item {
+  margin-bottom: 0.75rem;
+  padding: 1rem;
+  border: 1px solid var(--wiki-line);
+  border-radius: 6px;
+  background: #fffdf6;
+}
+
+.history-entry.is-live {
+  border-left: 5px solid var(--wiki-moss);
+}
+
+.history-top,
+.submission-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-bottom: 0.35rem;
+}
+
+.history-when {
+  font-weight: 600;
+}
+
+.history-live {
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  background: var(--wiki-moss);
+  color: #fffdf6;
+  font-family: Arial, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.history-restore {
+  margin-top: 0.25rem;
+}
+
+.submission-name {
+  flex: 1;
+  min-width: 8rem;
+}
+
+.submission-status {
+  font-family: Arial, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.submission-status.is-pending {
+  color: #8a6a2a;
+}
+
+.submission-status.is-approved {
+  color: #2f6b45;
+}
+
+.submission-status.is-rejected {
+  color: var(--wiki-ember);
+}
+
+.submission-note {
+  margin: 0.4rem 0 0.75rem;
+  padding: 0.6rem 0.8rem;
+  border-left: 4px solid var(--wiki-ember);
+  background: #fbeeed;
+}
+
+.saved-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.saved-item form {
+  margin: 0;
+}
+
+.wiki-main a.saved-link {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.9rem;
+  min-width: 0;
+  color: var(--wiki-ink);
+  text-decoration: none;
+}
+
+.saved-text {
+  display: grid;
+  min-width: 0;
+}
+
+.saved-name {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.saved-desc {
+  overflow: hidden;
+  color: #5c594f;
+  font-size: 0.92rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 575.98px) {
+  .item-actions {
+    margin-left: 0;
+  }
+
+  .review-diff tbody th {
+    width: auto;
+  }
+}
+
+/* ---------- Guide tabs: First 5 days / First winter ---------- */
+
+.trail-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.wiki-main a.trail-tab {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 2px solid #17140f;
+  border-radius: 999px;
+  background: #fffdf6;
+  color: var(--wiki-ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.wiki-main a.trail-tab:hover,
+.wiki-main a.trail-tab:focus-visible {
+  background: #f6e7bf;
+}
+
+.wiki-main a.trail-tab.is-current {
+  background: #17140f;
+  color: #f6e7bf;
+}
+
+/* ---------- What attacked me? (Pages/Creatures.cshtml) ---------- */
+
+.creatures-page {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.creatures-layout {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  align-items: start;
+  gap: 1.5rem;
+}
+
+.creature-filters {
+  position: sticky;
+  top: 0.75rem;
+  padding: 1rem;
+  border: 1px solid var(--wiki-line);
+  border-radius: 6px;
+  background: var(--wiki-paper-light);
+}
+
+.creature-filter {
+  margin: 0 0 1rem;
+  padding: 0;
+  border: 0;
+}
+
+.creature-filter legend {
+  float: none;
+  width: auto;
+  margin-bottom: 0.4rem;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.creature-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.creature-chip {
+  position: relative;
+  cursor: pointer;
+}
+
+.creature-chip input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.creature-chip span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--wiki-line);
+  border-radius: 999px;
+  background: #fffdf6;
+  font-size: 0.92rem;
+}
+
+.creature-chip input:checked + span {
+  border-color: var(--wiki-moss);
+  background: var(--wiki-moss);
+  color: #fffdf6;
+  font-weight: 700;
+}
+
+.creature-chip input:focus-visible + span {
+  outline: 3px solid var(--wiki-gold);
+  outline-offset: 2px;
+}
+
+.creature-reset {
+  display: inline-block;
+  margin-top: 0.25rem;
+}
+
+.creature-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 0.9rem;
+}
+
+.creature-card {
+  padding: 1rem;
+  border: 1px solid var(--wiki-line);
+  border-top: 5px solid var(--wiki-moss);
+  border-radius: 6px;
+  background: #fffdf6;
+  scroll-margin-top: 1rem;
+}
+
+.creature-card.danger-careful {
+  border-top-color: var(--wiki-gold);
+}
+
+.creature-card.danger-dangerous {
+  border-top-color: #c46a32;
+}
+
+.creature-card.danger-run {
+  border-top-color: var(--wiki-ember);
+}
+
+.creature-card:target {
+  box-shadow: 0 0 0 3px var(--wiki-gold);
+}
+
+.creature-top {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: 0.6rem;
+}
+
+.creature-image {
+  flex: none;
+  width: 88px;
+  height: 88px;
+  object-fit: contain;
+}
+
+.wiki-main .creature-name {
+  margin: 0 0 0.25rem;
+  font-size: 1.3rem;
+}
+
+.creature-danger {
+  display: inline-block;
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  background: var(--wiki-moss);
+  color: #fffdf6;
+  font-family: Arial, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.danger-careful .creature-danger {
+  background: #e0ab45;
+  color: #2a2114;
+}
+
+.danger-dangerous .creature-danger {
+  background: #c46a32;
+}
+
+.danger-run .creature-danger {
+  background: var(--wiki-ember);
+}
+
+.creature-looks {
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+}
+
+.creature-behaviour {
+  margin-bottom: 0.5rem;
+  color: #5c594f;
+}
+
+.creature-advice {
+  margin-bottom: 0.6rem;
+  padding: 0.5rem 0.7rem;
+  border-left: 4px solid var(--wiki-ember);
+  background: var(--wiki-paper);
+}
+
+.creature-drops {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.8rem;
+  margin: 0;
+  font-size: 0.92rem;
+}
+
+.creature-drops-label {
+  color: #5c594f;
+  font-weight: 700;
+}
+
+.search-creatures {
+  margin-bottom: 1.5rem;
+}
+
+@media (max-width: 767.98px) {
+  .creatures-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .creature-filters {
+    position: static;
+  }
+}
+
+/* ---------- Home: problem shortcuts and the Stage 3 cards ---------- */
+
+.hero-try {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+  color: #d1d8ce;
+  font-size: 0.85rem;
+}
+
+.hero-try ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Same :not() list as the general link rule, so these light chips win over its dark link colour. */
+.wiki-main .hero-try a:not(.btn):not(.tool-card):not(.contribute-primary):not(.contribute-secondary) {
+  display: inline-block;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid rgb(233 220 174 / 55%);
+  border-radius: 999px;
+  background: rgb(20 22 18 / 45%);
+  color: #f3e8c8;
+  text-decoration: none;
+  text-shadow: none;
+}
+
+.wiki-main .hero-try a:not(.btn):not(.tool-card):not(.contribute-primary):not(.contribute-secondary):hover,
+.wiki-main .hero-try a:not(.btn):not(.tool-card):not(.contribute-primary):not(.contribute-secondary):focus-visible {
+  border-color: #e9dcae;
+  background: rgb(233 220 174 / 20%);
+  color: #fffaf0;
+}
+
+.tool-card-danger .tool-icon {
+  background: #f0d9d2;
+  color: #8f3b2c;
+}
+
+.tool-card-winter .tool-icon {
+  background: #dde5e8;
+  color: #4b6670;
+}
+
+.tool-card-add .tool-icon {
+  background: #e6e2d2;
+  color: #6b5a35;
+}
+
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .tool-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

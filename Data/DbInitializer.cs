@@ -1,6 +1,7 @@
 using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
 using SurviveWiki.Models;
+using SurviveWiki.Services;
 
 namespace SurviveWiki.Data;
 
@@ -12,6 +13,43 @@ public static class DbInitializer
         SeedWikiItems(context, contentRootPath);
         ApplyItemNotes(context, contentRootPath);
         SeedGuideSteps(context, contentRootPath);
+        BackfillFirstVersions(context);
+    }
+
+    /// <summary>
+    /// Pages written by contributors before page versions existed have no version, so the review
+    /// queue (which lists versions) would not show them. Give each one its first version once.
+    /// </summary>
+    private static void BackfillFirstVersions(SurviveWikiContext context)
+    {
+        var withoutVersion = context.Items
+            .Include(item => item.CraftedFrom)
+                .ThenInclude(recipe => recipe.IngredientItem)
+            .Where(item => (item.SourceUrl == null || item.SourceUrl == "")
+                           && !context.PageRevisions.Any(revision => revision.ItemId == item.Id))
+            .ToList();
+        if (withoutVersion.Count == 0)
+        {
+            return;
+        }
+
+        foreach (var item in withoutVersion)
+        {
+            var revision = PageVersions.Snapshot(item, RevisionKind.NewPage);
+            revision.Status = item.Status;
+            revision.Reason = "New page";
+            revision.AuthorName = "Unknown (sent before page history)";
+            revision.CreatedAt = DateTime.UtcNow;
+            if (item.Status != PageStatus.Pending)
+            {
+                revision.ReviewedAt = revision.CreatedAt;
+                revision.ReviewNote = item.Status == PageStatus.Rejected ? "Rejected before reasons were recorded." : null;
+            }
+
+            context.PageRevisions.Add(revision);
+        }
+
+        context.SaveChanges();
     }
 
     /// <summary>
@@ -53,13 +91,15 @@ public static class DbInitializer
                 continue;
             }
 
+            var planKey = string.IsNullOrWhiteSpace(planStep.Plan) ? "first-5-days" : planStep.Plan.Trim();
             var step = existingSteps.FirstOrDefault(s =>
+                s.Plan == planKey &&
                 s.DayNumber == planStep.Day &&
                 string.Equals(s.Title, planStep.Title, StringComparison.OrdinalIgnoreCase));
 
             if (step is null)
             {
-                step = new GuideStep { DayNumber = planStep.Day, Title = planStep.Title.Trim() };
+                step = new GuideStep { Plan = planKey, DayNumber = planStep.Day, Title = planStep.Title.Trim() };
                 context.GuideSteps.Add(step);
                 existingSteps.Add(step);
             }
@@ -148,6 +188,8 @@ public static class DbInitializer
 
     private sealed class GuidePlanStep
     {
+        /// <summary>Which plan the step belongs to; steps without one belong to the first five days.</summary>
+        public string? Plan { get; set; }
         public int Day { get; set; }
         public string Title { get; set; } = string.Empty;
         public string Instructions { get; set; } = string.Empty;

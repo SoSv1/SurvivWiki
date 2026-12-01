@@ -1,5 +1,5 @@
 {
-  "note": "Beginner plan for task N3. Wrap an item name in [[double brackets]] to link it to its wiki page; use [[Item Name|shown text]] to change the visible words.",
+  "note": "Step-by-step plans: the first five days (task N3) and the first winter (task N6). \"plan\" names the plan (no plan = first-5-days); \"day\" is the stage, 1 to 5. Wrap an item name in [[double brackets]] to link it to its page; use [[Item Name|shown text]] to change the visible words.",
   "steps": [
     {
       "day": 1,
@@ -110,6 +110,126 @@
       "day": 5,
       "title": "Start planning for winter",
       "instructions": "Winter starts around day 21 and the cold kills. A [[Thermal Stone]] (10 Rocks, 1 Pickaxe, 3 Flint) is the first thing to make."
+    },
+    {
+      "plan": "first-winter",
+      "day": 1,
+      "title": "Collect grass and twigs in bulk",
+      "instructions": "Grass tufts and saplings stop growing in winter. Fill a [[Chest]] with at least two stacks of [[Cut Grass]] and [[Twigs]] while you still can."
+    },
+    {
+      "plan": "first-winter",
+      "day": 1,
+      "title": "Chop a big pile of logs",
+      "instructions": "Fires burn through fuel fast in the cold. Aim for 40 or more [[Log|Logs]] stored at camp."
+    },
+    {
+      "plan": "first-winter",
+      "day": 1,
+      "title": "Build a Fire Pit at camp",
+      "instructions": "A [[Fire Pit]] (2 Logs, 12 Rocks) never burns out completely, so you can relight it every night of winter."
+    },
+    {
+      "plan": "first-winter",
+      "day": 1,
+      "title": "Mine rocks, flint and gold",
+      "instructions": "Mine boulders for [[Rocks]], [[Flint]] and [[Gold Nugget|Gold]]. You need them for the gear in the next stages."
+    },
+    {
+      "plan": "first-winter",
+      "day": 2,
+      "title": "Build a Crock Pot",
+      "instructions": "A [[Crock Pot]] turns cheap ingredients into filling meals, so your food goes further when little grows."
+    },
+    {
+      "plan": "first-winter",
+      "day": 2,
+      "title": "Dry meat that keeps",
+      "instructions": "A [[Drying Rack]] turns [[Meat]] into food that lasts for weeks. Build two or three before the cold."
+    },
+    {
+      "plan": "first-winter",
+      "day": 2,
+      "title": "Set up a Bee Box",
+      "instructions": "A [[Bee Box]] slowly fills with [[Honey]], a sweet food that hardly spoils. Put it near camp but not on your path."
+    },
+    {
+      "plan": "first-winter",
+      "day": 2,
+      "title": "Keep food from spoiling",
+      "instructions": "If you have found [[Gears]], build an [[Ice Box]]. Food inside it spoils much more slowly."
+    },
+    {
+      "plan": "first-winter",
+      "day": 3,
+      "title": "Make a Thermal Stone",
+      "instructions": "A [[Thermal Stone]] (10 Rocks, 1 Pickaxe, 3 Flint) stores heat. It needs an [[Alchemy Engine]] nearby to craft."
+    },
+    {
+      "plan": "first-winter",
+      "day": 3,
+      "title": "Shave sleeping Beefalo",
+      "instructions": "At night, use a [[Razor]] on a sleeping Beefalo to get [[Beefalo Wool]] without a fight. You need it for warm clothes."
+    },
+    {
+      "plan": "first-winter",
+      "day": 3,
+      "title": "Make a warm hat",
+      "instructions": "Craft a [[Winter Hat]], or a [[Beefalo Hat]] if you have a [[Beefalo Horn]]. A hat slows how fast you freeze."
+    },
+    {
+      "plan": "first-winter",
+      "day": 3,
+      "title": "Add a warm vest",
+      "instructions": "A [[Puffy Vest]] keeps you warm for a long time outside. Wear it together with the hat."
+    },
+    {
+      "plan": "first-winter",
+      "day": 4,
+      "title": "Watch the thermometer",
+      "instructions": "When the season changes, a thermometer appears on screen. If it drops low, go to a fire straight away."
+    },
+    {
+      "plan": "first-winter",
+      "day": 4,
+      "title": "Carry a warm Thermal Stone",
+      "instructions": "Leave the [[Thermal Stone]] by the fire until it glows, then carry it. Warm it again before it turns pale."
+    },
+    {
+      "plan": "first-winter",
+      "day": 4,
+      "title": "Only short trips in daylight",
+      "instructions": "Days are short in winter. Plan trips you can finish before dusk, and carry a [[Torch]] in case you are late."
+    },
+    {
+      "plan": "first-winter",
+      "day": 4,
+      "title": "Stay near your fire at night",
+      "instructions": "Spend every night next to your [[Fire Pit]] and add [[Log|Logs]] before it goes out."
+    },
+    {
+      "plan": "first-winter",
+      "day": 5,
+      "title": "Do not fight the giant one-eyed monster",
+      "instructions": "Late in winter a huge monster, Deerclops, may come and smash your camp. Without strong gear, lead it away and wait."
+    },
+    {
+      "plan": "first-winter",
+      "day": 5,
+      "title": "Use ice as filler",
+      "instructions": "Mine [[Ice]] from glaciers. It can fill the empty slots of a [[Crock Pot]] meal."
+    },
+    {
+      "plan": "first-winter",
+      "day": 5,
+      "title": "Keep your clothes in good repair",
+      "instructions": "Warm clothes wear out. Swap them for fresh ones before they fall apart."
+    },
+    {
+      "plan": "first-winter",
+      "day": 5,
+      "title": "Get ready for spring rain",
+      "instructions": "Spring brings heavy rain that makes you wet and cold. Prepare an [[Umbrella]] before winter ends."
     }
   ]
 }

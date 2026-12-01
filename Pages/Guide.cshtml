@@ -1,7 +1,7 @@
-@page
+@page "{plan?}"
 @model SurviveWiki.Pages.GuideModel
 @{
-    ViewData["Title"] = "The First 5 Days";
+    ViewData["Title"] = Model.Plan.Title;
 
     // The road is one SVG path, drawn from the bottom (start) to the top (day 5).
     // Each day's flag stands on one of the path's anchor points, in a 400 x 600 box.
@@ -9,19 +9,25 @@
     var flagPoints = new (int X, int Y)[] { (285, 505), (120, 400), (290, 295), (115, 190), (250, 85) };
 }
 
-<div class="trail-page" data-guide>
+<div class="trail-page" data-guide data-guide-storage="@Model.Plan.StorageKey">
+    <nav class="trail-tabs" aria-label="Guides">
+        @foreach (var plan in SurviveWiki.Services.GuidePlans.All)
+        {
+            <a class="trail-tab @(plan.Key == Model.Plan.Key ? "is-current" : "")" asp-page="/Guide" asp-route-plan="@plan.Key"
+               aria-current="@(plan.Key == Model.Plan.Key ? "page" : null)">@plan.TabLabel</a>
+        }
+    </nav>
     <header class="trail-header">
         <div>
-            <p class="trail-eyebrow">BEGINNER PLAN</p>
-            <h1>The First 5 Days</h1>
-            <p class="trail-lead">Follow the road. Tap a flag to see that day's jobs, and tick them off as you do them in the game.</p>
+            <h1>@Model.Plan.Title</h1>
+            <p class="trail-lead">@Model.Plan.Lead</p>
         </div>
 
         @if (Model.Days.Any())
         {
             <div class="trail-score" aria-live="polite">
                 <p class="trail-score-days"><span data-guide-days-done>0</span><span class="trail-score-of">/ @Model.Days.Count</span></p>
-                <p class="trail-score-label">days survived</p>
+                <p class="trail-score-label">@Model.Plan.ScoreLabel</p>
                 <p class="trail-score-steps" data-guide-text>0 of @Model.TotalSteps jobs done</p>
                 <button type="button" class="trail-reset" data-guide-reset hidden>Start over</button>
             </div>
@@ -42,12 +48,12 @@
             This browser is blocking saved data, so your ticks will be lost when you close the page.
         </p>
         <noscript>
-            <p class="trail-notice">Turn on JavaScript to use the map and save your progress. All five days are listed below.</p>
+            <p class="trail-notice">Turn on JavaScript to use the map and save your progress. All stages are listed below.</p>
             <style>.trail-day[hidden] { display: block !important; } .trail-map { display: none; }</style>
         </noscript>
 
         <div class="trail-layout">
-            <div class="trail-map" aria-label="Your road through the first five days">
+            <div class="trail-map" aria-label="Your road through @Model.Plan.Title">
                 <svg viewBox="0 0 400 600" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
                     <path class="trail-road-edge" d="@road" />
                     <path class="trail-road" d="@road" data-guide-road />
@@ -76,7 +82,7 @@
                             <path class="trail-flag-check" d="M17,23 L23,29 L34,16" />
                         </svg>
                         <span class="trail-flag-label">
-                            <span class="trail-flag-day">Day @day.Number</span>
+                            <span class="trail-flag-day">@day.FlagLabel</span>
                             <span class="trail-flag-count" data-guide-flag-count>0/@day.Steps.Count</span>
                         </span>
                         <span class="visually-hidden">: @day.Theme</span>
@@ -92,7 +98,7 @@
                     <section class="trail-day" id="day-@day.Number" data-guide-day="@day.Number" tabindex="-1" hidden
                              aria-labelledby="day-@day.Number-title">
                         <header class="trail-day-header">
-                            <p class="trail-day-kicker">DAY @day.Number</p>
+                            <p class="trail-day-kicker">@day.FlagLabel</p>
                             <h2 id="day-@day.Number-title">@day.Theme</h2>
                             <div class="trail-day-progress">
                                 <span class="trail-pips" aria-hidden="true">
@@ -120,16 +126,23 @@
                         </ol>
 
                         <div class="trail-day-done" data-guide-day-done hidden>
-                            <p class="trail-day-done-title">Day @day.Number survived!</p>
+                            <p class="trail-day-done-title">@day.DoneTitle</p>
                             @if (next is not null)
                             {
-                                <button type="button" class="trail-next" data-guide-go="@next.Number">On to Day @next.Number →</button>
+                                <button type="button" class="trail-next" data-guide-go="@next.Number">On to @next.FlagLabel →</button>
                             }
                             else
                             {
                                 <p class="trail-day-done-text">
-                                    You made it through the first five days. From here,
-                                    <a asp-page="/ReverseLookup">see what else you can craft</a>.
+                                    @if (Model.Plan.Key == SurviveWiki.Services.GuidePlans.FirstDays)
+                                    {
+                                        <text>You made it through the first five days. Next,
+                                        <a asp-page="/Guide" asp-route-plan="@SurviveWiki.Services.GuidePlans.FirstWinter">get ready for your first winter</a>.</text>
+                                    }
+                                    else
+                                    {
+                                        <text>Spring brings rain. <a asp-page="/Item" asp-route-name="Umbrella">An Umbrella</a> keeps you dry.</text>
+                                    }
                                 </p>
                             }
                         </div>

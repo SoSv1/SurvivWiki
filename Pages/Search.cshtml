@@ -1,19 +1,60 @@
 ﻿@page
 @model SurviveWiki.Pages.SearchModel
 @{
-    ViewData["Title"] = "Search Results";
+    ViewData["Title"] = Model.HasSearched ? $"{Model.Query} - Search" : "Search";
 }
 
 <div class="container mt-4">
     <div class="row justify-content-center">
         <div class="col-md-8">
-            <h2 class="mb-4">Search Results</h2>
+            <h2 class="mb-4">@(Model.HasSearched ? "Search results" : "Search the wiki")</h2>
 
             <form method="get" class="d-flex gap-2 mb-4" role="search">
-                <input type="text" asp-for="Query" class="form-control form-control-lg" placeholder="Search..."
+                <input type="search" asp-for="Query" class="form-control form-control-lg" placeholder="Search items or problems: axe, night…"
                        maxlength="60" aria-label="Search the wiki" autofocus />
                 <button type="submit" class="btn btn-primary btn-lg">Search</button>
             </form>
+
+            @if (!Model.HasSearched)
+            {
+                @if (Model.SubmittedEmpty)
+                {
+                    <div class="alert alert-warning search-empty-notice" role="status">
+                        <strong>The search box was empty.</strong>
+                        Type an item name or what is going wrong, or pick one below.
+                    </div>
+                }
+
+                <section class="search-start" aria-labelledby="search-start-heading">
+                    <h3 id="search-start-heading" class="search-list-heading">Search by what is going wrong</h3>
+                    <ul class="search-chips">
+                        <li><a asp-page="/Search" asp-route-query="night">It's getting dark</a></li>
+                        <li><a asp-page="/Search" asp-route-query="hungry">I'm hungry</a></li>
+                        <li><a asp-page="/Search" asp-route-query="cold">I'm freezing</a></li>
+                        <li><a asp-page="/Search" asp-route-query="health">I'm low on health</a></li>
+                        <li><a asp-page="/Search" asp-route-query="inventory">My inventory is full</a></li>
+                    </ul>
+
+                    <h3 class="search-list-heading">Or by an item's name</h3>
+                    <ul class="search-chips">
+                        @foreach (var name in new[] { "Axe", "Pickaxe", "Torch", "Campfire", "Science Machine" })
+                        {
+                            <li>
+                                <a asp-page="/Item" asp-route-name="@name">
+                                    <partial name="_ItemIcon" model='new ItemIconModel(name, 24)' />
+                                    @name
+                                </a>
+                            </li>
+                        }
+                    </ul>
+
+                    <p class="search-start-more">
+                        Not sure what to search for? <a asp-page="/ReverseLookup">See what you can craft</a> from what you carry,
+                        follow the <a asp-page="/Guide">First 5 Days</a> plan, or find out
+                        <a asp-page="/Creatures">what attacked you</a>.
+                    </p>
+                </section>
+            }
 
             @if (Model.Topic is not null && Model.TopicItems.Any())
             {
@@ -52,6 +93,26 @@
                 </section>
             }
 
+            @if (Model.CreatureMatches.Any())
+            {
+                <section class="search-creatures" aria-labelledby="creatures-heading">
+                    <h3 id="creatures-heading" class="search-list-heading">Creatures</h3>
+                    @foreach (var creature in Model.CreatureMatches)
+                    {
+                        <a class="search-topic-item" asp-page="/Creatures" asp-fragment="@creature.Slug">
+                            @if (creature.ImageUrl is not null)
+                            {
+                                <img class="item-icon" src="@creature.ImageUrl" alt="" width="56" height="56" />
+                            }
+                            <span class="search-topic-item-body">
+                                <span class="search-topic-item-name">@creature.Name · @SurviveWiki.Services.CreatureGuide.DangerLabel(creature.Danger)</span>
+                                <span class="search-topic-recipe">@creature.Advice</span>
+                            </span>
+                        </a>
+                    }
+                </section>
+            }
+
             @if (Model.HasSearched)
             {
                 if (Model.SearchResults.Any())
@@ -78,7 +139,7 @@
                         }
                     </div>
                 }
-                else if (Model.Topic is null || !Model.TopicItems.Any())
+                else if ((Model.Topic is null || !Model.TopicItems.Any()) && !Model.CreatureMatches.Any())
                 {
                     <div class="alert alert-warning" role="status">
                         <p class="mb-2"><strong>Nothing found for “@Model.Query”.</strong></p>
@@ -88,6 +149,10 @@
                             <a asp-page="/Search" asp-route-query="food">food</a>.
                             You can also <a asp-page="/ReverseLookup">see what you can craft</a> from what you are carrying,
                             or follow the <a asp-page="/Guide">First 5 Days</a> plan.
+                        </p>
+                        <p class="mb-0 mt-2">
+                            Hurt by something you could not name? <a asp-page="/Creatures">Find out what attacked you</a>.
+                            Know this item but it has no page? <a asp-page="/Contribute" asp-route-name="@Model.Query">Add a page for “@Model.Query”</a>.
                         </p>
                     </div>
                 }

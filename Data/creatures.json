@@ -1,0 +1,265 @@
+{
+  "note": "Creatures a new player meets early (task N5). Hand-written beginner advice: check it against the game. size: small | medium | large | huge. colors, places, times: words from the filter lists in Pages/Creatures.cshtml.cs. danger: harmless | careful | dangerous | run. drops: item names; those with a wiki page become links. image: the file name on dontstarve.wiki.gg, downloaded by Tools/fetch-creature-images.py.",
+  "creatures": [
+    {
+      "name": "Spider",
+      "image": "Spider.png",
+      "looks": "Small and black, eight legs, big fangs. Lives in white web nests.",
+      "size": "small", "colors": ["black"], "places": ["forest", "grassland"], "times": ["night", "dusk"],
+      "danger": "careful",
+      "behaviour": "Comes out of its nest at night, or when you walk too close to it.",
+      "advice": "Fight one at a time: hit it two or three times, then step back when it rears up. Run from groups.",
+      "drops": ["Monster Meat", "Silk", "Spider Gland"]
+    },
+    {
+      "name": "Spider Warrior",
+      "image": "Spider Warrior.png",
+      "looks": "Like a spider but with yellow-green stripes, and it leaps at you.",
+      "size": "small", "colors": ["black", "yellow", "green"], "places": ["forest"], "times": ["anytime"],
+      "danger": "dangerous",
+      "behaviour": "Guards bigger spider nests and attacks on sight.",
+      "advice": "Run unless you wear armour. Step sideways when it jumps.",
+      "drops": ["Monster Meat", "Spider Gland"]
+    },
+    {
+      "name": "Hound",
+      "image": "Hound.png",
+      "looks": "A thin grey-brown dog with sharp teeth, always in a pack.",
+      "size": "medium", "colors": ["brown", "grey"], "places": ["anywhere"], "times": ["anytime"],
+      "danger": "dangerous",
+      "behaviour": "Packs hunt you down every few days. You hear growling and barking before they arrive.",
+      "advice": "When you hear barking, put on armour and go somewhere with helpers, such as pigs or Beefalo, or a field of traps.",
+      "drops": ["Monster Meat", "Hound's Tooth"]
+    },
+    {
+      "name": "Red Hound",
+      "image": "Red Hound.png",
+      "looks": "A red hound that bursts into flames when it dies.",
+      "size": "medium", "colors": ["red"], "places": ["anywhere"], "times": ["summer"],
+      "danger": "dangerous",
+      "behaviour": "Joins hound packs in summer. Its death sets things around it on fire.",
+      "advice": "Fight it away from your camp so the fire does not spread to your buildings.",
+      "drops": ["Monster Meat"]
+    },
+    {
+      "name": "Blue Hound",
+      "image": "Blue Hound.png",
+      "looks": "A pale blue hound that freezes what is around it when it dies.",
+      "size": "medium", "colors": ["blue", "white"], "places": ["anywhere"], "times": ["winter"],
+      "danger": "dangerous",
+      "behaviour": "Joins hound packs in winter.",
+      "advice": "Keep your distance when it dies, or you get frozen in place while the pack attacks.",
+      "drops": ["Monster Meat"]
+    },
+    {
+      "name": "Pig",
+      "image": "Pig.png",
+      "looks": "A tall pink pig standing upright, near small wooden houses.",
+      "size": "medium", "colors": ["pink"], "places": ["grassland", "forest"], "times": ["day"],
+      "danger": "harmless",
+      "behaviour": "Leaves you alone unless you hit it. On full-moon nights it turns into a hairy, angry werepig.",
+      "advice": "Give it meat and it follows you and fights for you. Stay away on full-moon nights.",
+      "drops": ["Meat", "Pig Skin"]
+    },
+    {
+      "name": "Beefalo",
+      "image": "Beefalo.png",
+      "looks": "A huge shaggy brown beast with horns, in herds on open plains.",
+      "size": "large", "colors": ["brown"], "places": ["savanna"], "times": ["anytime"],
+      "danger": "careful",
+      "behaviour": "Calm unless you hit it. In mating season its back turns red and it gets angry easily.",
+      "advice": "Do not attack it early. Shave it with a Razor while it sleeps at night.",
+      "drops": ["Meat", "Beefalo Wool", "Beefalo Horn"]
+    },
+    {
+      "name": "Frog",
+      "image": "Frog.png",
+      "looks": "A small greenish frog that hops around ponds.",
+      "size": "small", "colors": ["green", "brown"], "places": ["swamp", "pond"], "times": ["day", "rain"],
+      "danger": "careful",
+      "behaviour": "Attacks anyone near its pond. When it rains, frogs fall from the sky in groups.",
+      "advice": "One frog is easy. A group is not: walk away from the pond or wait for the rain to stop.",
+      "drops": ["Frog Legs"]
+    },
+    {
+      "name": "Bee",
+      "image": "Bee.png",
+      "looks": "A small yellow and black striped insect near flowers and round hives.",
+      "size": "small", "colors": ["yellow", "black"], "places": ["grassland"], "times": ["day"],
+      "danger": "harmless",
+      "behaviour": "Only stings if you hit it or its hive.",
+      "advice": "Leave it alone, or catch it with a Bug Net to start your own Bee Box.",
+      "drops": ["Honey", "Stinger"]
+    },
+    {
+      "name": "Killer Bee",
+      "image": "Killer Bee.png",
+      "looks": "A bee with red stripes that comes out of reddish hives in swarms.",
+      "size": "small", "colors": ["red", "yellow", "black"], "places": ["rocky", "grassland"], "times": ["day"],
+      "danger": "run",
+      "behaviour": "The whole swarm chases anyone who comes near its hive.",
+      "advice": "Run. They give up after a while. Never stand next to a red hive without armour.",
+      "drops": ["Honey", "Stinger"]
+    },
+    {
+      "name": "Tallbird",
+      "image": "Tallbird.png",
+      "looks": "A tall black bird with one big eye on long legs, next to a nest.",
+      "size": "large", "colors": ["black", "white"], "places": ["rocky"], "times": ["anytime"],
+      "danger": "dangerous",
+      "behaviour": "Attacks anyone who comes close to its nest, and it hits hard.",
+      "advice": "Keep away from nests on rocky ground until you have a weapon and armour.",
+      "drops": ["Meat"]
+    },
+    {
+      "name": "Tentacle",
+      "image": "Tentacle.png",
+      "looks": "A purple spiked tentacle that shoots out of the ground.",
+      "size": "large", "colors": ["purple"], "places": ["swamp"], "times": ["anytime"],
+      "danger": "run",
+      "behaviour": "Hides underground in swamps and strikes when you walk over it. Its spot looks like spiky purple dots on the ground.",
+      "advice": "Walk around the spotted patches. If one hits you, run straight out of reach.",
+      "drops": ["Monster Meat", "Tentacle Spots"]
+    },
+    {
+      "name": "Merm",
+      "image": "Merm.png",
+      "looks": "A green fish-man that lives in run-down houses in the swamp.",
+      "size": "medium", "colors": ["green"], "places": ["swamp"], "times": ["anytime"],
+      "danger": "dangerous",
+      "behaviour": "Attacks anyone who comes near its house.",
+      "advice": "Avoid swamp houses early in the game. Pigs that follow you will fight them.",
+      "drops": ["Fish", "Frog Legs"]
+    },
+    {
+      "name": "Treeguard",
+      "image": "Treeguard.png",
+      "looks": "A giant walking tree with a face.",
+      "size": "huge", "colors": ["green", "brown"], "places": ["forest"], "times": ["anytime"],
+      "danger": "run",
+      "behaviour": "Sometimes wakes up when you chop down many evergreen trees. It is slow but hits very hard.",
+      "advice": "Walk away: it cannot catch you. It calms down after a while.",
+      "drops": ["Living Log", "Log"]
+    },
+    {
+      "name": "Krampus",
+      "image": "Krampus.png",
+      "looks": "A black horned creature carrying a sack.",
+      "size": "medium", "colors": ["black", "red"], "places": ["anywhere"], "times": ["anytime"],
+      "danger": "careful",
+      "behaviour": "Comes after you if you kill many harmless creatures, such as rabbits and birds, and steals items.",
+      "advice": "Keep valuable items in a chest. Stop killing harmless creatures for a while.",
+      "drops": ["Krampus Sack"]
+    },
+    {
+      "name": "Deerclops",
+      "image": "Deerclops.png",
+      "looks": "A gigantic one-eyed monster with antlers. The screen shakes as it walks.",
+      "size": "huge", "colors": ["grey", "white"], "places": ["anywhere"], "times": ["winter"],
+      "danger": "run",
+      "behaviour": "Comes in winter and smashes buildings at your camp.",
+      "advice": "Do not fight it in your first winter. Lead it away from camp and wait until it leaves.",
+      "drops": []
+    },
+    {
+      "name": "Gobbler",
+      "image": "Gobbler.png",
+      "looks": "A round turkey that hides in berry bushes.",
+      "size": "small", "colors": ["black", "red"], "places": ["grassland"], "times": ["day"],
+      "danger": "harmless",
+      "behaviour": "Eats your berries and runs away from you.",
+      "advice": "Chase it or catch it near the bush. It is free meat.",
+      "drops": ["Drumstick"]
+    },
+    {
+      "name": "Rabbit",
+      "image": "Rabbit.png",
+      "looks": "A small brown rabbit that pops in and out of holes.",
+      "size": "small", "colors": ["brown", "white"], "places": ["grassland", "savanna"], "times": ["day"],
+      "danger": "harmless",
+      "behaviour": "Runs away from you.",
+      "advice": "Put a Trap on its hole for an easy meal.",
+      "drops": ["Morsel"]
+    },
+    {
+      "name": "Crow",
+      "image": "Crow.png",
+      "looks": "A small black bird that lands on the ground.",
+      "size": "small", "colors": ["black"], "places": ["anywhere"], "times": ["day"],
+      "danger": "harmless",
+      "behaviour": "Flies off when you come near.",
+      "advice": "Catch it with a Bird Trap baited with Seeds.",
+      "drops": ["Morsel", "Jet Feather"]
+    },
+    {
+      "name": "Mosquito",
+      "image": "Mosquito.png",
+      "looks": "A small flying insect with a red belly that fills up with your blood.",
+      "size": "small", "colors": ["red", "grey"], "places": ["swamp"], "times": ["anytime"],
+      "danger": "careful",
+      "behaviour": "Buzzes around swamps in groups and bites you.",
+      "advice": "Each one dies in one hit. Leave the swamp if there are many.",
+      "drops": ["Mosquito Sack"]
+    },
+    {
+      "name": "Catcoon",
+      "image": "Catcoon.png",
+      "looks": "A striped raccoon-cat that lives in hollow stumps.",
+      "size": "small", "colors": ["grey", "black"], "places": ["forest"], "times": ["anytime"],
+      "danger": "harmless",
+      "behaviour": "Plays with you and sometimes brings gifts if you are friendly.",
+      "advice": "Leave it alone or befriend it.",
+      "drops": ["Meat"]
+    },
+    {
+      "name": "Koalefant",
+      "image": "Koalefant.png",
+      "looks": "A big grey elephant-like animal with a koala face.",
+      "size": "large", "colors": ["grey"], "places": ["savanna", "forest"], "times": ["anytime"],
+      "danger": "careful",
+      "behaviour": "Runs from you. You find it by following piles of dirt on the ground.",
+      "advice": "Bring a weapon: it fights back when cornered. It gives a lot of meat.",
+      "drops": ["Meat"]
+    },
+    {
+      "name": "MacTusk",
+      "image": "MacTusk.png",
+      "looks": "A walrus in a hat who hunts with hounds and darts.",
+      "size": "large", "colors": ["brown", "red"], "places": ["anywhere"], "times": ["winter"],
+      "danger": "dangerous",
+      "behaviour": "Lives in an igloo in winter and hunts you with blue hounds and darts.",
+      "advice": "Avoid igloos in your first winter.",
+      "drops": ["Meat"]
+    },
+    {
+      "name": "Pengull",
+      "image": "Pengull.png",
+      "looks": "A black and white penguin that waddles up from the sea in groups.",
+      "size": "small", "colors": ["black", "white"], "places": ["shore"], "times": ["winter"],
+      "danger": "careful",
+      "behaviour": "Comes ashore in winter and attacks anyone near its eggs.",
+      "advice": "Stay away from their nests on the beach.",
+      "drops": ["Morsel"]
+    },
+    {
+      "name": "Batilisk",
+      "image": "Batilisk.png",
+      "looks": "A big black bat with sharp teeth, in flocks.",
+      "size": "medium", "colors": ["black"], "places": ["caves"], "times": ["anytime"],
+      "danger": "dangerous",
+      "behaviour": "Flies out of the dark in caves and attacks in groups.",
+      "advice": "Do not go into caves until you have armour and a light such as a Miner Hat.",
+      "drops": ["Monster Meat"]
+    },
+    {
+      "name": "Clockwork Knight",
+      "image": "Clockwork Knight.png",
+      "looks": "A metal chess horse that walks on its own.",
+      "size": "medium", "colors": ["grey", "white"], "places": ["rocky", "anywhere"], "times": ["anytime"],
+      "danger": "dangerous",
+      "behaviour": "Guards areas with marble statues and attacks on sight.",
+      "advice": "Keep away early in the game. It drops Gears, which you need for an Ice Box.",
+      "drops": ["Gears"]
+    }
+  ]
+}
