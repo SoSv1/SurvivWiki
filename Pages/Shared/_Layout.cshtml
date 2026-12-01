@@ -20,10 +20,9 @@
     var accountInitial = accountName.Length > 0 ? accountName[..1].ToUpperInvariant() : "?";
     var isModerator = signedIn && User.IsInRole(SurviveWiki.Data.ModeratorRoles.Moderator);
 
-    // Moderators see how many contributed pages wait for review without opening the queue.
+    // Moderators see how many new pages and edits wait for review without opening the queue.
     var pendingReviews = isModerator
-        ? Db.Items.Count(item => item.Status == SurviveWiki.Models.PageStatus.Pending
-                                 && (item.SourceUrl == null || item.SourceUrl == ""))
+        ? Db.PageRevisions.Count(revision => revision.Status == SurviveWiki.Models.PageStatus.Pending)
         : 0;
 }
 
@@ -57,7 +56,11 @@
                         </li>
                         <li class="nav-item">
                             <a class="nav-link @(currentPage == "/Guide" ? "is-active" : "")"
-                               asp-area="" asp-page="/Guide">First 5 days</a>
+                               asp-area="" asp-page="/Guide">Guides</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(currentPage == "/Creatures" ? "is-active" : "")"
+                               asp-area="" asp-page="/Creatures">What attacked me?</a>
                         </li>
                     </ul>
 
@@ -88,6 +91,9 @@
                                 </button>
                                 <ul class="dropdown-menu dropdown-menu-end wiki-nav-menu">
                                     <li><p class="dropdown-item-text wiki-nav-menu-who">Signed in as <strong>@accountName</strong></p></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><a class="dropdown-item" asp-page="/Saved">Saved pages</a></li>
+                                    <li><a class="dropdown-item" asp-page="/Account/Submissions">My submissions</a></li>
                                     <li><hr class="dropdown-divider"></li>
                                     <li>
                                         <form method="post" asp-page="/Account/Logout">

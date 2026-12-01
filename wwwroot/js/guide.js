@@ -4,10 +4,11 @@
 (function () {
     'use strict';
 
-    var STORAGE_KEY = 'survivewiki.guide.doneSteps';
-
     var root = document.querySelector('[data-guide]');
     if (!root) return;
+
+    // Each plan keeps its own ticks; the first plan's key is the one it has always used.
+    var STORAGE_KEY = root.getAttribute('data-guide-storage') || 'survivewiki.guide.doneSteps';
 
     var checkboxes = Array.prototype.slice.call(root.querySelectorAll('[data-guide-step]'));
     if (checkboxes.length === 0) return;

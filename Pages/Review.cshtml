@@ -1,5 +1,6 @@
 @page
 @using SurviveWiki.Models
+@using SurviveWiki.Services
 @model SurviveWiki.Pages.ReviewModel
 @{
     ViewData["Title"] = "Review queue";
@@ -7,22 +8,18 @@
 
 <div class="contribute-page review-page">
     <header class="contribute-header">
-        <p class="contribute-eyebrow">FOR MODERATORS</p>
         <h1>Review queue</h1>
         <p class="contribute-lead">
-            New pages from contributors wait here. Approve the correct ones so players can find them.
+            New pages and edits from contributors wait here. Approve the correct ones so players can see them;
+            reject the rest with a short reason the author will read.
         </p>
     </header>
-
-    <p class="review-note">
-        Review contributor pages and help keep the field guide accurate.
-    </p>
 
     @if (!string.IsNullOrEmpty(Model.Notice))
     {
         <div class="review-notice" role="status">
             <span>@Model.Notice</span>
-            @if (Model.UndoItemId is int undoId)
+            @if (Model.UndoRevisionId is int undoId && Model.RecentlyReviewed.FirstOrDefault(r => r.Id == undoId) is { Kind: RevisionKind.NewPage })
             {
                 <form method="post" asp-page-handler="Reopen" asp-route-id="@undoId">
                     <button type="submit" class="review-undo">Undo</button>
@@ -39,83 +36,147 @@
         @if (!Model.Pending.Any())
         {
             <p class="review-empty">
-                Nothing is waiting. New pages appear here when a contributor
-                <a asp-page="/Contribute">adds one</a>.
+                Nothing is waiting. New pages and edits appear here when a contributor sends one.
             </p>
         }
 
-        @foreach (var item in Model.Pending)
+        @foreach (var proposal in Model.Pending)
         {
-            <article class="contribute-card review-card">
+            var revision = proposal.Revision;
+            var isEdit = revision.Kind == RevisionKind.Edit;
+            var recipe = PageVersions.ParseRecipe(revision.RecipeJson);
+            var rejectOpen = Model.RejectErrorFor == revision.Id;
+
+            <article class="contribute-card review-card" id="proposal-@revision.Id">
                 <div class="contribute-card-top">
-                    <h3 class="review-card-title">@item.Name</h3>
-                    <span class="contribute-badge">@(item.Category == "Item" ? "Other item" : item.Category)</span>
+                    <h3 class="review-card-title">
+                        <span class="review-kind @(isEdit ? "is-edit" : "is-new")">@(isEdit ? "Edit" : "New page")</span>
+                        @revision.Name
+                    </h3>
+                    <span class="contribute-badge">@(revision.Category == "Item" ? "Other item" : revision.Category)</span>
                 </div>
-                <p>@item.Description</p>
+                <p class="review-meta">
+                    From @revision.AuthorName, @revision.CreatedAt.ToString("d MMM yyyy, HH:mm") UTC
+                    @if (isEdit)
+                    {
+                        <text>· <a asp-page="/Item" asp-route-name="@revision.Name">Open the live page</a></text>
+                    }
+                </p>
 
-                @if (!string.IsNullOrWhiteSpace(item.BeginnerTip))
+                @if (isEdit)
                 {
-                    <p class="contribute-tip"><strong>Beginner tip:</strong> @item.BeginnerTip</p>
-                }
+                    <p class="review-reason"><strong>Why:</strong> @revision.Reason</p>
 
-                <p class="contribute-hint">Crafted at: @(item.CraftingStation == "None" ? "No station – crafted by hand" : item.CraftingStation)</p>
-                @if (item.CraftedFrom.Any())
-                {
-                    <ul class="contribute-recipe">
-                        @foreach (var ingredient in item.CraftedFrom)
-                        {
-                            <li>
-                                <a class="item-with-icon" asp-page="/Item" asp-route-name="@ingredient.IngredientItem.Name">
-                                    <partial name="_ItemIcon" model="new ItemIconModel(ingredient.IngredientItem.Name, 32)" />
-                                    @ingredient.IngredientItem.Name
-                                </a>
-                                <span>× @ingredient.QuantityRequired</span>
-                            </li>
-                        }
-                    </ul>
+                    @if (proposal.Changes.Any())
+                    {
+                        <table class="review-diff">
+                            <caption class="visually-hidden">What this edit changes</caption>
+                            <thead>
+                                <tr><th scope="col">Field</th><th scope="col">Now</th><th scope="col">Proposed</th></tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var change in proposal.Changes)
+                                {
+                                    <tr>
+                                        <th scope="row">@change.Field</th>
+                                        <td class="review-diff-before">@(string.IsNullOrEmpty(change.Before) ? "(empty)" : change.Before)</td>
+                                        <td class="review-diff-after">@(string.IsNullOrEmpty(change.After) ? "(empty)" : change.After)</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    }
+                    else
+                    {
+                        <p class="review-meta">This edit changes nothing on the live page any more.</p>
+                    }
                 }
                 else
                 {
-                    <p>No recipe: the contributor marked this item as not craftable.</p>
+                    <p>@revision.Description</p>
+
+                    @if (!string.IsNullOrWhiteSpace(revision.BeginnerTip))
+                    {
+                        <p class="contribute-tip"><strong>When to use it:</strong> @revision.BeginnerTip</p>
+                    }
+
+                    <p class="contribute-hint">Crafted at: @(revision.CraftingStation == "None" ? "No station – crafted by hand" : revision.CraftingStation)</p>
+                    @if (recipe.Any())
+                    {
+                        <ul class="contribute-recipe">
+                            @foreach (var line in recipe)
+                            {
+                                <li>
+                                    <a class="item-with-icon" asp-page="/Item" asp-route-name="@line.Name">
+                                        <partial name="_ItemIcon" model="new ItemIconModel(line.Name, 32)" />
+                                        @line.Name
+                                    </a>
+                                    <span>× @line.Quantity</span>
+                                </li>
+                            }
+                        </ul>
+                    }
+                    else
+                    {
+                        <p>No recipe: the contributor marked this item as not craftable.</p>
+                    }
                 }
 
                 <div class="contribute-actions review-actions">
-                    <form method="post" asp-page-handler="Approve" asp-route-id="@item.Id">
-                        <button type="submit" class="contribute-primary" aria-label="Approve @item.Name">Approve</button>
+                    <form method="post" asp-page-handler="Approve" asp-route-id="@revision.Id">
+                        <button type="submit" class="contribute-primary" aria-label="Approve @revision.Name">Approve</button>
                     </form>
-                    <form method="post" asp-page-handler="Reject" asp-route-id="@item.Id">
-                        <button type="submit" class="contribute-secondary review-reject" aria-label="Reject @item.Name">Reject</button>
-                    </form>
+                    <details class="review-reject-box" open="@rejectOpen">
+                        <summary class="contribute-secondary review-reject">Reject…</summary>
+                        <form method="post" asp-page-handler="Reject" asp-route-id="@revision.Id" class="review-reject-form">
+                            <label for="note-@revision.Id">Reason for the author</label>
+                            <textarea id="note-@revision.Id" name="note" rows="2" maxlength="300" class="form-control"
+                                      placeholder="e.g. The recipe needs 2 Flint, not 3."></textarea>
+                            @if (rejectOpen)
+                            {
+                                <span class="contribute-error" role="alert">Write a short reason so the author knows what to fix.</span>
+                            }
+                            <button type="submit" class="contribute-secondary review-reject">Reject @(isEdit ? "edit" : "page")</button>
+                        </form>
+                    </details>
                 </div>
             </article>
         }
     </section>
 
-    @if (Model.Decided.Any())
+    @if (Model.RecentlyReviewed.Any())
     {
         <section aria-labelledby="decided-heading">
-            <h2 id="decided-heading" class="review-heading">Already reviewed</h2>
+            <h2 id="decided-heading" class="review-heading">Recently reviewed</h2>
             <ul class="review-decided">
-                @foreach (var item in Model.Decided)
+                @foreach (var revision in Model.RecentlyReviewed)
                 {
-                    var approved = item.Status == PageStatus.Approved;
+                    var approved = revision.Status == PageStatus.Approved;
                     <li>
                         <span class="review-decided-name">
-                            @if (approved)
+                            @(revision.Kind == RevisionKind.Edit ? "Edit:" : "New page:")
+                            @if (approved || revision.Kind == RevisionKind.Edit)
                             {
-                                <a asp-page="/Item" asp-route-name="@item.Name">@item.Name</a>
+                                <a asp-page="/Item" asp-route-name="@revision.Name">@revision.Name</a>
                             }
                             else
                             {
-                                @item.Name
+                                @revision.Name
                             }
                         </span>
                         <span class="review-status @(approved ? "is-approved" : "is-rejected")">
                             @(approved ? "Approved" : "Rejected")
                         </span>
-                        <form method="post" asp-page-handler="Reopen" asp-route-id="@item.Id">
-                            <button type="submit" class="review-undo" aria-label="Move @item.Name back to the queue">Back to queue</button>
-                        </form>
+                        @if (revision.Kind == RevisionKind.NewPage)
+                        {
+                            <form method="post" asp-page-handler="Reopen" asp-route-id="@revision.Id">
+                                <button type="submit" class="review-undo" aria-label="Move @revision.Name back to the queue">Back to queue</button>
+                            </form>
+                        }
+                        else
+                        {
+                            <a class="review-undo" asp-page="/History" asp-route-name="@revision.Name">Page history</a>
+                        }
                     </li>
                 }
             </ul>

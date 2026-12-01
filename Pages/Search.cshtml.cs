@@ -21,18 +21,26 @@ public class SearchModel : PageModel
 
     private readonly SurviveWikiContext _context;
     private readonly SearchTopics _topics;
+    private readonly CreatureGuide _creatures;
 
-    public SearchModel(SurviveWikiContext context, SearchTopics topics)
+    public SearchModel(SurviveWikiContext context, SearchTopics topics, CreatureGuide creatures)
     {
         _context = context;
         _topics = topics;
+        _creatures = creatures;
     }
+
+    /// <summary>Creatures whose name matches the search (task N5), shown above the item pages.</summary>
+    public IReadOnlyList<CreatureGuide.Creature> CreatureMatches { get; private set; } = [];
 
     [BindProperty(SupportsGet = true)]
     public string Query { get; set; } = string.Empty;
 
     public List<Item> SearchResults { get; set; } = new();
     public bool HasSearched { get; set; }
+
+    /// <summary>True when the search form was sent with an empty box, so the page can say so.</summary>
+    public bool SubmittedEmpty { get; private set; }
 
     public SearchTopics.Topic? Topic { get; private set; }
 
@@ -49,6 +57,7 @@ public class SearchModel : PageModel
 
         if (Query.Length == 0)
         {
+            SubmittedEmpty = Request.Query.ContainsKey("query");
             return Page();
         }
 
@@ -56,6 +65,7 @@ public class SearchModel : PageModel
         var term = Query.ToLower();
 
         Topic = _topics.Match(Query);
+        CreatureMatches = _creatures.Search(Query);
         if (Topic is not null)
         {
             var wanted = Topic.Items.Select(name => name.ToLower()).ToList();

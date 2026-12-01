@@ -1,0 +1,23 @@
+@page
+@model SurviveWiki.Pages.NotFoundModel
+@{
+    ViewData["Title"] = "Page not found";
+}
+
+<section class="account-page" aria-labelledby="missing-heading">
+    <h1 id="missing-heading">This page does not exist</h1>
+    <p class="account-lead">
+        The address may be mistyped, or the page has not been written yet.
+        Search for what you were looking for instead.
+    </p>
+    <form class="error-search" method="get" asp-page="/Search" role="search">
+        <label class="visually-hidden" for="missing-search">Search the wiki</label>
+        <input id="missing-search" class="form-control" type="search" name="query" value="@Model.Guess"
+               placeholder="Search items or problems: axe, night…" />
+        <button class="btn btn-primary" type="submit">Search</button>
+    </form>
+    <p class="account-switch">
+        <a asp-page="/Index">Back to home</a> ·
+        <a asp-page="/Contribute" asp-route-name="@Model.Guess">Add this page to the wiki</a>
+    </p>
+</section>

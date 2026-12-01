@@ -1,0 +1,71 @@
+@page
+@using SurviveWiki.Models
+@model SurviveWiki.Pages.Account.SubmissionsModel
+@{
+    ViewData["Title"] = "My submissions";
+}
+
+<div class="contribute-page">
+    <header class="contribute-header">
+        <h1>My submissions</h1>
+        <p class="contribute-lead">Pages and edits you sent, newest first. A moderator reviews each one.</p>
+    </header>
+
+    @if (!Model.Submissions.Any())
+    {
+        <p class="review-empty">
+            You have not sent anything yet. <a asp-page="/Contribute">Add a page</a>,
+            or open any item page and choose “Edit this page”.
+        </p>
+    }
+    else
+    {
+        <ul class="submission-list">
+            @foreach (var submission in Model.Submissions)
+            {
+                var status = submission.Status;
+                <li class="submission">
+                    <div class="submission-top">
+                        <span class="review-kind @(submission.Kind == RevisionKind.Edit ? "is-edit" : "is-new")">
+                            @(submission.Kind == RevisionKind.Edit ? "Edit" : "New page")
+                        </span>
+                        <strong class="submission-name">
+                            @if (status == PageStatus.Approved || submission.Kind == RevisionKind.Edit)
+                            {
+                                <a asp-page="/Item" asp-route-name="@submission.Name">@submission.Name</a>
+                            }
+                            else
+                            {
+                                @submission.Name
+                            }
+                        </strong>
+                        <span class="submission-status is-@status.ToString().ToLowerInvariant()">
+                            @(status switch { PageStatus.Pending => "Waiting for review", PageStatus.Approved => "Approved", _ => "Rejected" })
+                        </span>
+                    </div>
+                    <p class="history-who">Sent @submission.CreatedAt.ToString("d MMM yyyy, HH:mm") UTC
+                        @if (submission.Kind == RevisionKind.Edit && !string.IsNullOrWhiteSpace(submission.Reason))
+                        {
+                            <text>· “@submission.Reason”</text>
+                        }
+                    </p>
+
+                    @if (status == PageStatus.Rejected)
+                    {
+                        <p class="submission-note">
+                            <strong>Moderator’s reason:</strong> @submission.ReviewNote
+                        </p>
+                        @if (submission.Kind == RevisionKind.Edit)
+                        {
+                            <a class="contribute-secondary" asp-page="/Edit" asp-route-name="@submission.Name">Fix and send again</a>
+                        }
+                        else
+                        {
+                            <a class="contribute-secondary" asp-page="/Contribute">Fix and send again</a>
+                        }
+                    }
+                </li>
+            }
+        </ul>
+    }
+</div>

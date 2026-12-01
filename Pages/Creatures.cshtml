@@ -1,0 +1,113 @@
+@page
+@model SurviveWiki.Pages.CreaturesModel
+@using SurviveWiki.Services
+@{
+    ViewData["Title"] = "What attacked me?";
+
+    // One group of choices: the radio buttons submit the form as soon as one is picked (see the script below).
+    void Choices(string field, string legend, string[] values, string? picked)
+    {
+        <fieldset class="creature-filter">
+            <legend>@legend</legend>
+            <div class="creature-chips">
+                <label class="creature-chip">
+                    <input type="radio" name="@field" value="" checked="@(picked is null)" data-creature-filter />
+                    <span>Any</span>
+                </label>
+                @foreach (var value in values)
+                {
+                    <label class="creature-chip">
+                        <input type="radio" name="@field" value="@value" checked="@(picked == value)" data-creature-filter />
+                        <span>@(char.ToUpperInvariant(value[0]) + value[1..])</span>
+                    </label>
+                }
+            </div>
+        </fieldset>
+    }
+}
+
+<div class="creatures-page">
+    <header class="contribute-header">
+        <h1>What attacked me?</h1>
+        <p class="contribute-lead">
+            Pick what you saw. The list narrows to the creatures that match, with what to do: fight or run.
+        </p>
+    </header>
+
+    <div class="creatures-layout">
+        <form method="get" class="creature-filters" data-creature-form>
+            @{ Choices("Size", "How big was it?", CreatureGuide.Sizes, Model.Size); }
+            @{ Choices("Color", "Main colour", CreatureGuide.Colors, Model.Color); }
+            @{ Choices("Place", "Where were you?", CreatureGuide.Places, Model.Place); }
+            @{ Choices("Time", "When?", CreatureGuide.Times, Model.Time); }
+            <noscript><button type="submit" class="btn btn-primary">Show matches</button></noscript>
+            @if (Model.Filtered)
+            {
+                <a class="creature-reset" asp-page="/Creatures">Clear all choices</a>
+            }
+        </form>
+
+        <section class="creature-results" aria-labelledby="results-heading">
+            <h2 id="results-heading" class="review-heading" aria-live="polite">
+                @(Model.Filtered ? $"{Model.Matches.Count} of {Model.Total} creatures match" : $"All {Model.Total} creatures, most dangerous first")
+            </h2>
+
+            @if (!Model.Matches.Any())
+            {
+                <p class="review-empty">
+                    No creature matches all of these. Try “Any” for the choice you are least sure about.
+                </p>
+            }
+
+            <div class="creature-cards">
+                @foreach (var creature in Model.Matches)
+                {
+                    <article class="creature-card danger-@creature.Danger" id="@creature.Slug">
+                        <div class="creature-top">
+                            @if (creature.ImageUrl is not null)
+                            {
+                                <img class="creature-image" src="@creature.ImageUrl" alt="" width="88" height="88" loading="lazy" />
+                            }
+                            else
+                            {
+                                <span class="creature-image item-icon-missing" aria-hidden="true">@creature.Name[..1]</span>
+                            }
+                            <div>
+                                <h3 class="creature-name">@creature.Name</h3>
+                                <span class="creature-danger">@CreatureGuide.DangerLabel(creature.Danger)</span>
+                            </div>
+                        </div>
+                        <p class="creature-looks">@creature.Looks</p>
+                        <p class="creature-behaviour">@creature.Behaviour</p>
+                        <p class="creature-advice"><strong>What to do:</strong> @creature.Advice</p>
+                        @if (creature.Drops.Any())
+                        {
+                            <p class="creature-drops">
+                                <span class="creature-drops-label">Drops</span>
+                                @foreach (var drop in creature.Drops)
+                                {
+                                    <a class="item-with-icon" asp-page="/Item" asp-route-name="@drop">
+                                        <partial name="_ItemIcon" model="new ItemIconModel(drop, 24)" />@drop
+                                    </a>
+                                }
+                            </p>
+                        }
+                    </article>
+                }
+            </div>
+        </section>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Picking a choice shows the matches straight away; the form still works without JavaScript.
+        (function () {
+            var form = document.querySelector('[data-creature-form]');
+            if (!form) return;
+            form.addEventListener('change', function (event) {
+                if (event.target.matches('[data-creature-filter]')) form.submit();
+            });
+        })();
+    </script>
+}
