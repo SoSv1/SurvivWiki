@@ -116,11 +116,14 @@
             });
     }
 
-    nameInput.addEventListener('input', function () {
-        window.clearTimeout(timer);
-        timer = window.setTimeout(checkName, 350);
-    });
-    if (nameInput.value.trim()) checkName();
+    // The edit form has no name field (a page keeps its name), so the check only runs where there is one.
+    if (nameInput && nameStatus) {
+        nameInput.addEventListener('input', function () {
+            window.clearTimeout(timer);
+            timer = window.setTimeout(checkName, 350);
+        });
+        if (nameInput.value.trim()) checkName();
+    }
 
     // ---- after the server answers ----
 

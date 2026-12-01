@@ -1,0 +1,150 @@
+@page "{**name}"
+@model SurviveWiki.Pages.EditModel
+@{
+    var item = Model.CurrentItem!;
+    ViewData["Title"] = $"Edit {item.Name}";
+}
+
+<div class="contribute-page">
+    <header class="contribute-header">
+        <p class="item-category"><a asp-page="/Item" asp-route-name="@item.Name">← Back to @item.Name</a></p>
+        <h1>Edit @item.Name</h1>
+        <p class="contribute-lead">
+            Fix what is wrong or missing. A moderator checks your edit before it appears on the page.
+        </p>
+    </header>
+
+    @if (Model.WaitingEdit is not null)
+    {
+        <p class="review-note" role="status">
+            An edit to this page is already waiting for review (from @Model.WaitingEdit.AuthorName).
+            You can prepare yours, but it can only be sent after that one is reviewed.
+        </p>
+    }
+
+    <form method="post" class="contribute-form" novalidate data-contribute>
+        <div asp-validation-summary="ModelOnly" class="contribute-summary" role="alert"></div>
+
+        <fieldset>
+            <legend><span class="contribute-step">1</span> The page</legend>
+            <div class="contribute-row">
+                <div class="contribute-field">
+                    <label asp-for="Input.Category">Category</label>
+                    <select asp-for="Input.Category" class="form-select">
+                        @foreach (var category in Model.CategoryOptions)
+                        {
+                            <option value="@category">@(category == "Item" ? "Other item" : category)</option>
+                        }
+                    </select>
+                    <span asp-validation-for="Input.Category" class="contribute-error"></span>
+                </div>
+                <div class="contribute-field">
+                    <label asp-for="Input.CraftingStation"></label>
+                    <select asp-for="Input.CraftingStation" class="form-select">
+                        @foreach (var station in Model.StationOptions)
+                        {
+                            <option value="@station.Value">@station.Label</option>
+                        }
+                    </select>
+                    <span asp-validation-for="Input.CraftingStation" class="contribute-error"></span>
+                </div>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend><span class="contribute-step">2</span> Recipe</legend>
+            <p class="contribute-hint">Pick each ingredient from the suggestions. Leave every row empty if the item cannot be crafted.</p>
+            <div class="contribute-ingredient-head" aria-hidden="true"><span>Ingredient</span><span>Amount</span><span></span></div>
+            <div data-contribute-rows data-max="@SurviveWiki.Pages.ContributeModel.MaxIngredients">
+                @for (var i = 0; i < Model.Input.Ingredients.Count; i++)
+                {
+                    <div class="contribute-ingredient" data-contribute-row>
+                        <div>
+                            <input asp-for="Input.Ingredients[i].Name" class="form-control" list="ingredient-options"
+                                   autocomplete="off" maxlength="60" placeholder="e.g. Twigs" aria-label="Ingredient @(i + 1) name" />
+                            <span asp-validation-for="Input.Ingredients[i].Name" class="contribute-error"></span>
+                        </div>
+                        <div>
+                            <input asp-for="Input.Ingredients[i].Quantity" class="form-control" type="number" min="1" max="99"
+                                   inputmode="numeric" aria-label="Ingredient @(i + 1) amount" />
+                            <span asp-validation-for="Input.Ingredients[i].Quantity" class="contribute-error"></span>
+                        </div>
+                        <button type="button" class="contribute-remove" data-contribute-remove aria-label="Remove ingredient @(i + 1)">×</button>
+                    </div>
+                }
+            </div>
+            <button type="button" class="contribute-add" data-contribute-add>+ Add another ingredient</button>
+            <datalist id="ingredient-options">
+                @foreach (var option in Model.IngredientOptions)
+                {
+                    <option value="@option"></option>
+                }
+            </datalist>
+        </fieldset>
+
+        <fieldset>
+            <legend><span class="contribute-step">3</span> Explain it to a beginner</legend>
+            <div class="contribute-field">
+                <label asp-for="Input.Description"></label>
+                <textarea asp-for="Input.Description" class="form-control" rows="4" maxlength="600"></textarea>
+                <span asp-validation-for="Input.Description" class="contribute-error"></span>
+            </div>
+            <div class="contribute-field">
+                <label asp-for="Input.BeginnerTip"></label>
+                <input asp-for="Input.BeginnerTip" class="form-control" maxlength="200" />
+                <span asp-validation-for="Input.BeginnerTip" class="contribute-error"></span>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend><span class="contribute-step">4</span> Your reason</legend>
+            <div class="contribute-field">
+                <label asp-for="Input.Reason"></label>
+                <p class="contribute-hint" id="reason-hint">For example: “The game update changed the recipe to 2 Flint.”</p>
+                <input asp-for="Input.Reason" class="form-control" maxlength="200" aria-describedby="reason-hint" />
+                <span asp-validation-for="Input.Reason" class="contribute-error"></span>
+            </div>
+        </fieldset>
+
+        <div class="contribute-actions">
+            <button type="submit" class="@(Model.PreviewChanges is null ? "contribute-primary" : "contribute-secondary")"
+                    asp-page-handler="Preview" asp-route-name="@item.Name">
+                @(Model.PreviewChanges is null ? "Preview changes" : "Update preview")
+            </button>
+            @if (Model.PreviewChanges is null)
+            {
+                <span class="contribute-hint">Nothing is sent yet. You will see what changes first.</span>
+            }
+        </div>
+
+        @if (Model.PreviewChanges is not null)
+        {
+            <section class="contribute-preview" id="preview" tabindex="-1" aria-labelledby="preview-heading">
+                <h2 class="review-heading" id="preview-heading">Your edit changes @Model.PreviewChanges.Count @(Model.PreviewChanges.Count == 1 ? "field" : "fields")</h2>
+                <table class="review-diff">
+                    <thead><tr><th scope="col">Field</th><th scope="col">Now</th><th scope="col">After your edit</th></tr></thead>
+                    <tbody>
+                        @foreach (var change in Model.PreviewChanges)
+                        {
+                            <tr>
+                                <th scope="row">@change.Field</th>
+                                <td class="review-diff-before">@(string.IsNullOrEmpty(change.Before) ? "(empty)" : change.Before)</td>
+                                <td class="review-diff-after">@(string.IsNullOrEmpty(change.After) ? "(empty)" : change.After)</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+                <div class="contribute-actions">
+                    <button type="submit" class="contribute-primary" asp-page-handler="Submit" asp-route-name="@item.Name"
+                            disabled="@(Model.WaitingEdit is not null)">Send for review</button>
+                    <span class="contribute-hint">Need another change? Edit the form above and update the preview.</span>
+                </div>
+            </section>
+        }
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/contribute.js" asp-append-version="true"></script>
+}

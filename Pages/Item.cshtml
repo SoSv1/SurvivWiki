@@ -12,7 +12,39 @@
             <p class="item-category">@item.Category</p>
             <h1>@item.Name</h1>
         </div>
+        <div class="item-actions">
+            @if (Model.IsSaved)
+            {
+                <form method="post" asp-page-handler="Unsave" asp-route-name="@item.Name">
+                    <button type="submit" class="item-action is-saved" aria-pressed="true">
+                        <span aria-hidden="true">★</span> Saved
+                    </button>
+                </form>
+            }
+            else
+            {
+                <form method="post" asp-page-handler="Save" asp-route-name="@item.Name">
+                    <button type="submit" class="item-action" aria-pressed="false" title="Save this page to find it again quickly">
+                        <span aria-hidden="true">☆</span> Save
+                    </button>
+                </form>
+            }
+            <a class="item-action" asp-page="/Edit" asp-route-name="@item.Name">Edit this page</a>
+            @if (Model.HasHistory)
+            {
+                <a class="item-action" asp-page="/History" asp-route-name="@item.Name">History</a>
+            }
+        </div>
     </header>
+
+    @if (!string.IsNullOrEmpty(Model.Notice))
+    {
+        <p class="item-notice" role="status">@Model.Notice</p>
+    }
+    @if (Model.HasWaitingEdit)
+    {
+        <p class="item-pending" role="note">An edit to this page is waiting for a moderator. The page below is the current version.</p>
+    }
 
     <section class="item-about" aria-label="What it does">
         @if (string.IsNullOrWhiteSpace(item.Description))

@@ -1,0 +1,82 @@
+@page "{**name}"
+@model SurviveWiki.Pages.HistoryModel
+@{
+    var item = Model.CurrentItem!;
+    ViewData["Title"] = $"History of {item.Name}";
+}
+
+<div class="contribute-page">
+    <header class="contribute-header">
+        <p class="item-category"><a asp-page="/Item" asp-route-name="@item.Name">← Back to @item.Name</a></p>
+        <h1>History of @item.Name</h1>
+        <p class="contribute-lead">Every approved version of this page, newest first.</p>
+    </header>
+
+    @if (!string.IsNullOrEmpty(Model.Notice))
+    {
+        <div class="review-notice" role="status"><span>@Model.Notice</span></div>
+    }
+
+    @if (!Model.Versions.Any())
+    {
+        <p class="review-empty">
+            This page has not been changed since it was imported from the Don't Starve Wiki.
+            When someone edits it, every version will be listed here.
+        </p>
+    }
+    else
+    {
+        <ol class="history-list">
+            @foreach (var version in Model.Versions)
+            {
+                var revision = version.Revision;
+                <li class="history-entry @(version.IsLive ? "is-live" : "")">
+                    <div class="history-top">
+                        <span class="review-kind is-@(revision.Kind.ToString().ToLowerInvariant())">@SurviveWiki.Pages.HistoryModel.KindLabel(revision.Kind)</span>
+                        <span class="history-when">@((revision.ReviewedAt ?? revision.CreatedAt).ToString("d MMM yyyy, HH:mm")) UTC</span>
+                        @if (version.IsLive)
+                        {
+                            <span class="history-live">Live now</span>
+                        }
+                    </div>
+                    <p class="history-who">
+                        @revision.AuthorName
+                        @if (!string.IsNullOrEmpty(revision.ReviewerName) && revision.ReviewerName != revision.AuthorName)
+                        {
+                            <text>· approved by @revision.ReviewerName</text>
+                        }
+                    </p>
+                    @if (!string.IsNullOrWhiteSpace(revision.Reason))
+                    {
+                        <p class="history-reason">@revision.Reason</p>
+                    }
+
+                    @if (version.Changes.Any())
+                    {
+                        <table class="review-diff">
+                            <thead><tr><th scope="col">Field</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+                            <tbody>
+                                @foreach (var change in version.Changes)
+                                {
+                                    <tr>
+                                        <th scope="row">@change.Field</th>
+                                        <td class="review-diff-before">@(string.IsNullOrEmpty(change.Before) ? "(empty)" : change.Before)</td>
+                                        <td class="review-diff-after">@(string.IsNullOrEmpty(change.After) ? "(empty)" : change.After)</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    }
+
+                    @if (Model.CanRestore && !version.IsLive)
+                    {
+                        <form method="post" asp-page-handler="Restore" asp-route-name="@item.Name" asp-route-id="@revision.Id"
+                              onsubmit="return confirm('Make this version the live page again?');">
+                            <button type="submit" class="contribute-secondary history-restore">Restore this version</button>
+                        </form>
+                    }
+                </li>
+            }
+        </ol>
+    }
+</div>

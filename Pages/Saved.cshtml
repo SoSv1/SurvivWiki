@@ -1,0 +1,43 @@
+@page
+@model SurviveWiki.Pages.SavedModel
+@{
+    ViewData["Title"] = "Saved pages";
+}
+
+<div class="contribute-page">
+    <header class="contribute-header">
+        <h1>Saved pages</h1>
+        <p class="contribute-lead">The pages you keep coming back to. Save more with the ☆ Save button on any item page.</p>
+    </header>
+
+    @if (!Model.SavedItems.Any())
+    {
+        <p class="review-empty">
+            Nothing saved yet. Open an item, for example <a asp-page="/Item" asp-route-name="Campfire">Campfire</a>,
+            and press ☆ Save.
+        </p>
+    }
+    else
+    {
+        <ul class="saved-list">
+            @foreach (var item in Model.SavedItems)
+            {
+                <li class="saved-item">
+                    <a class="saved-link" asp-page="/Item" asp-route-name="@item.Name">
+                        <partial name="_ItemIcon" model="new ItemIconModel(item.Name, 48)" />
+                        <span class="saved-text">
+                            <span class="saved-name">@item.Name</span>
+                            @if (!string.IsNullOrWhiteSpace(item.Description))
+                            {
+                                <span class="saved-desc">@item.Description</span>
+                            }
+                        </span>
+                    </a>
+                    <form method="post" asp-page-handler="Remove" asp-route-itemId="@item.Id">
+                        <button type="submit" class="contribute-remove" aria-label="Remove @item.Name from saved pages" title="Remove">×</button>
+                    </form>
+                </li>
+            }
+        </ul>
+    }
+</div>

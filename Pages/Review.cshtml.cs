@@ -4,96 +4,127 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 using SurviveWiki.Data;
 using SurviveWiki.Models;
+using SurviveWiki.Services;
 
 namespace SurviveWiki.Pages;
 
 /// <summary>
-/// Task A1: a moderator reviews pages submitted by contributors.
-/// Pending -> Approved (visible to players) or Rejected (hidden).
-/// A decision can be moved back to Pending, so a wrong click is never final.
-/// Only contributed pages can be reviewed; pages imported from the source wiki are left alone.
+/// Task A1: a moderator reviews what contributors sent: new pages (C1) and edits to
+/// existing pages (C2). An edit is shown as the fields it changes, current against proposed.
+/// Rejecting needs a short reason, which the author sees under "My submissions" (C6).
+/// Pages imported from the source wiki never enter this queue unless someone edits them.
 /// </summary>
 [Authorize(Roles = ModeratorRoles.Moderator)]
 public class ReviewModel : PageModel
 {
-    private readonly SurviveWikiContext _context;
+    private const int RecentlyReviewedShown = 15;
 
-    public ReviewModel(SurviveWikiContext context)
+    private readonly SurviveWikiContext _context;
+    private readonly PageRevisionService _revisions;
+
+    public ReviewModel(SurviveWikiContext context, PageRevisionService revisions)
     {
         _context = context;
+        _revisions = revisions;
     }
 
-    public List<Item> Pending { get; private set; } = new();
+    /// <summary>A waiting proposal and, for an edit, what it would change on the live page.</summary>
+    public record Proposal(PageRevision Revision, IReadOnlyList<PageVersions.FieldChange> Changes);
 
-    public List<Item> Decided { get; private set; } = new();
+    public List<Proposal> Pending { get; private set; } = new();
+
+    public List<PageRevision> RecentlyReviewed { get; private set; } = new();
 
     /// <summary>Feedback about the last action, shown once after the redirect.</summary>
     [TempData]
     public string? Notice { get; set; }
 
-    /// <summary>The page the last action changed, so the notice can offer "Undo".</summary>
+    /// <summary>A new page that was just decided, so the notice can offer Undo.</summary>
     [TempData]
-    public int? UndoItemId { get; set; }
+    public int? UndoRevisionId { get; set; }
 
-    public async Task OnGetAsync()
+    /// <summary>The proposal whose reject form was sent without a reason; shown open with a message.</summary>
+    public int? RejectErrorFor { get; private set; }
+
+    public async Task OnGetAsync() => await LoadAsync();
+
+    public async Task<IActionResult> OnPostApproveAsync(int id)
     {
-        var contributed = await Contributed()
-            .AsNoTracking()
-            .Include(item => item.CraftedFrom)
-                .ThenInclude(recipe => recipe.IngredientItem)
-            .OrderBy(item => item.Id)
-            .ToListAsync();
-
-        Pending = contributed.Where(item => item.Status == PageStatus.Pending).ToList();
-        Decided = contributed.Where(item => item.Status != PageStatus.Pending)
-            .OrderByDescending(item => item.Id)
-            .ToList();
+        var outcome = await _revisions.ApproveAsync(id, Reviewer);
+        return AfterDecision(outcome, id, "Approved. Players can see it now.");
     }
 
-    public Task<IActionResult> OnPostApproveAsync(int id) =>
-        DecideAsync(id, PageStatus.Pending, PageStatus.Approved,
-            name => $"Approved {name}. Players can now find it.");
+    public async Task<IActionResult> OnPostRejectAsync(int id, string? note)
+    {
+        var outcome = await _revisions.RejectAsync(id, Reviewer, note);
+        if (outcome == PageRevisionService.Outcome.NoteRequired)
+        {
+            RejectErrorFor = id;
+            await LoadAsync();
+            return Page();
+        }
 
-    public Task<IActionResult> OnPostRejectAsync(int id) =>
-        DecideAsync(id, PageStatus.Pending, PageStatus.Rejected,
-            name => $"Rejected {name}. It stays hidden from players.");
+        return AfterDecision(outcome, id, "Rejected. The author can read your reason under My submissions.");
+    }
 
     public async Task<IActionResult> OnPostReopenAsync(int id)
     {
-        var item = await Contributed().FirstOrDefaultAsync(candidate => candidate.Id == id);
-        if (item is null || item.Status == PageStatus.Pending)
-        {
-            Notice = "That page is already back in the queue or no longer exists.";
-            return RedirectToPage();
-        }
-
-        item.Status = PageStatus.Pending;
-        await _context.SaveChangesAsync();
-        Notice = $"Moved {item.Name} back to the queue.";
+        var outcome = await _revisions.ReopenNewPageAsync(id);
+        Notice = outcome == PageRevisionService.Outcome.Done
+            ? "Moved back to the queue."
+            : "That page is already in the queue or no longer exists.";
         return RedirectToPage();
     }
 
-    private async Task<IActionResult> DecideAsync(
-        int id, PageStatus expected, PageStatus decision, Func<string, string> notice)
+    private IActionResult AfterDecision(PageRevisionService.Outcome outcome, int id, string done)
     {
-        var item = await Contributed().FirstOrDefaultAsync(candidate => candidate.Id == id);
-
-        // The page may have been reviewed in another tab or by another moderator.
-        if (item is null || item.Status != expected)
+        Notice = outcome switch
         {
-            Notice = "That page was already reviewed or no longer exists. The queue below is up to date.";
-            return RedirectToPage();
-        }
-
-        item.Status = decision;
-        await _context.SaveChangesAsync();
-
-        Notice = notice(item.Name);
-        UndoItemId = item.Id;
+            PageRevisionService.Outcome.Done => done,
+            PageRevisionService.Outcome.AlreadyDecided => "That proposal was already reviewed, perhaps in another tab. The queue below is up to date.",
+            _ => "That proposal no longer exists. The queue below is up to date.",
+        };
+        UndoRevisionId = outcome == PageRevisionService.Outcome.Done ? id : null;
         return RedirectToPage();
     }
 
-    /// <summary>Pages written by contributors. Imported pages always carry a source URL.</summary>
-    private IQueryable<Item> Contributed() =>
-        _context.Items.Where(item => item.SourceUrl == null || item.SourceUrl == "");
+    private string Reviewer => User.Identity?.Name ?? "Moderator";
+
+    private async Task LoadAsync()
+    {
+        var waiting = await _context.PageRevisions
+            .AsNoTracking()
+            .Where(revision => revision.Status == PageStatus.Pending)
+            .OrderBy(revision => revision.CreatedAt)
+            .ToListAsync();
+
+        var editedIds = waiting
+            .Where(revision => revision.Kind == RevisionKind.Edit)
+            .Select(revision => revision.ItemId)
+            .Distinct()
+            .ToList();
+
+        var liveItems = await _context.Items
+            .AsNoTracking()
+            .Include(item => item.CraftedFrom)
+                .ThenInclude(recipe => recipe.IngredientItem)
+            .Where(item => editedIds.Contains(item.Id))
+            .ToDictionaryAsync(item => item.Id);
+
+        Pending = waiting
+            .Select(revision => new Proposal(
+                revision,
+                revision.Kind == RevisionKind.Edit && liveItems.TryGetValue(revision.ItemId, out var live)
+                    ? PageVersions.Compare(PageVersions.Snapshot(live, RevisionKind.Original), revision)
+                    : []))
+            .ToList();
+
+        RecentlyReviewed = await _context.PageRevisions
+            .AsNoTracking()
+            .Where(revision => revision.Status != PageStatus.Pending
+                               && (revision.Kind == RevisionKind.NewPage || revision.Kind == RevisionKind.Edit))
+            .OrderByDescending(revision => revision.ReviewedAt)
+            .Take(RecentlyReviewedShown)
+            .ToListAsync();
+    }
 }
